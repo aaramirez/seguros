@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datos y analítica · Cómo funciona una aseguradora · Cómo funciona una aseguradora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Una aseguradora por dentro, contada para cualquier área: cómo gana dinero quien cobra hoy y paga mañana, los ramos de vida, salud, autos y patrimoniales, las áreas y el mapa de sistemas, el ciclo de la póliza y del siniestro, los canales, el reaseguro, las reservas, la solvencia e IFRS 17, la regulación, los datos, el fraude y las insurtech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="datos-y-analitica">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona una <b>aseguradora</b></a><span class="eyebrow">Curso visual e interactivo · Seguros</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 16</span><h1>Datos y analítica en una aseguradora</h1><p class="lede">Tobías Olivares, científico de datos del área actuarial, tiene un año de Seguros Ejemplo en tablas: 520 mil pólizas, sus siniestros y una renovación que vence el lunes, la de Florencia.</p><p class="descargas"><a href="14-datos-y-analitica.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Jueves 11 de enero de 2029. <b>Tobías Olivares</b>, científico de datos del área actuarial, cierra las cifras de 2028 y prepara la lista de pólizas que vencen en las próximas semanas. Entre ellas está la de auto de <b>Florencia Achával</b>, que se renueva el lunes 15. Su ficha cuenta un año: el choque del 9 de mayo, el cambio de auto del 15 de agosto y una app de manejo activada ese mismo día.</p><p>Tobías tiene dos preguntas, una sobre el pasado y otra sobre el futuro: ¿cómo le fue a la compañía? y ¿quién está por irse? Para las dos necesita datos que salen de sistemas distintos y que tienen que coincidir.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una aseguradora es como un médico que atiende a miles de pacientes a la vez y no puede recordar a ninguno. La historia clínica es su base de datos: si le falta una visita o se mezclan dos personas, el diagnóstico sale mal. Y para comparar pacientes hay que saber cuánto tiempo estuvo cada uno en observación.</p></div></section>
+<section><h2>Los datos del seguro: pólizas, exposición, primas, siniestros y clientes</h2><div class="prose"><p>Casi todo sale de cinco familias de tablas:</p></div><figure class="fig fig-arquitectura" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 520 330" role="img" aria-label="Las tablas básicas del seguro: un cliente tiene pólizas, cada póliza tiene versiones con sus coberturas y recibos de prima, y los siniestros cuelgan de la versión vigente el día del hecho, con sus reservas y pagos.">
+<defs><marker id="sg14-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="20" width="140" height="56" rx="9" class="c-apl"/>
+<text x="80.0" y="44" text-anchor="middle" class="t t-b" style="font-size:13px">Cliente</text>
+<text x="80.0" y="61" text-anchor="middle" class="t" style="font-size:13px">quién es</text>
+<rect x="180" y="20" width="140" height="56" rx="9" class="c-red"/>
+<text x="250.0" y="44" text-anchor="middle" class="t t-b" style="font-size:13px">Póliza</text>
+<text x="250.0" y="61" text-anchor="middle" class="t" style="font-size:13px">el contrato</text>
+<rect x="350" y="20" width="140" height="56" rx="9" class="c-tra"/>
+<text x="420.0" y="44" text-anchor="middle" class="t t-b" style="font-size:13px">Versión</text>
+<text x="420.0" y="61" text-anchor="middle" class="t" style="font-size:13px">desde y hasta</text>
+<path d="M150 48 L176 48" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<path d="M320 48 L346 48" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<rect x="350" y="130" width="140" height="56" rx="9" class="c-enl"/>
+<text x="420.0" y="154" text-anchor="middle" class="t t-b" style="font-size:13px">Cobertura</text>
+<text x="420.0" y="171" text-anchor="middle" class="t" style="font-size:13px">suma y deducible</text>
+<rect x="350" y="230" width="140" height="56" rx="9" class="caja"/>
+<text x="420.0" y="254" text-anchor="middle" class="t t-b" style="font-size:13px">Recibo de prima</text>
+<text x="420.0" y="271" text-anchor="middle" class="t" style="font-size:13px">cuota y pago</text>
+<path d="M420 76 L420 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<path d="M490 48 L512 48 L512 258 L494 258" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<rect x="180" y="130" width="140" height="56" rx="9" class="c-fis"/>
+<text x="250.0" y="154" text-anchor="middle" class="t t-b" style="font-size:13px">Siniestro</text>
+<text x="250.0" y="171" text-anchor="middle" class="t" style="font-size:13px">fecha del hecho</text>
+<rect x="180" y="230" width="140" height="56" rx="9" class="d-sis"/>
+<text x="250.0" y="254" text-anchor="middle" class="t t-b" style="font-size:13px">Reserva y pagos</text>
+<text x="250.0" y="271" text-anchor="middle" class="t" style="font-size:13px">cómo cambia</text>
+<path d="M370 76 L370 102 L250 102 L250 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<path d="M250 186 L250 226" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-1-muted)"/>
+<text x="10" y="314" text-anchor="start" class="t t-m" style="font-size:12px">cada flecha es «uno tiene muchos»</text>
+</svg></div><figcaption><b>Las tablas básicas.</b> Un cliente tiene pólizas; cada póliza cambia en el tiempo, con una versión por cada <b>endoso</b> (<i>endorsement</i>, un cambio al contrato ya vigente) y sus coberturas; los siniestros cuelgan de la versión vigente el día del hecho, con su reserva y sus pagos. Las flechas indican «uno tiene muchos».</figcaption></figure><div class="prose"><ul><li><b>Clientes:</b> quién es el tomador, el asegurado y el beneficiario.</li><li><b>Pólizas y versiones:</b> el contrato y cada cambio, con fecha de inicio y fin. El <b>core</b> (<i>core system</i>, el sistema central de pólizas) guarda lo que decía la póliza cualquier día, algo que se vio en <a href="04-el-ciclo-de-la-poliza.html">El ciclo de la póliza</a>.</li><li><b>Primas:</b> lo que se emitió y lo que se cobró.</li><li><b>Siniestros:</b> fecha del hecho, fecha de aviso, reserva, pagos y <b>recobros</b> (<i>recoveries</i>, lo que la aseguradora recupera de un tercero) (<a href="07-siniestros.html">Siniestros</a>).</li><li><b>Catálogos:</b> ramos, canales, regiones y productos.</li></ul><p>La pieza que distingue al seguro es la <b>exposición</b> (<i>exposure</i>): cuánto riesgo estuvo cubierto y cuánto tiempo. Se mide en <b>pólizas-año</b> (<i>policy-years</i>): una póliza que estuvo medio año cuenta 0,5. Para comparar siniestros entre carteras hay que dividir entre la exposición; si no, una cartera nueva parece muy buena solo porque lleva tres meses.</p><p>Mira el caso de Florencia. Su póliza va del 15 de enero de 2028 al 15 de enero de 2029 (366 días, porque 2028 es bisiesto) y en agosto cambió de auto. En 2028 estuvo cubierta 352 días: 213 con el sedán (prima de 684) y 139 con el SUV (912). Exposición: 352 ÷ 366 = <b>0,96 pólizas-año</b>.</p></div></section>
+<section><h2>Indicadores del negocio: primas emitidas y devengadas, siniestralidad, frecuencia, severidad, retención y persistencia</h2><div class="prose"><p>Las <b>primas emitidas</b> (<i>written premiums</i>) son lo que se vendió en el período. Las <b>primas devengadas</b> (<i>earned premiums</i>) son la parte que ya se ganó porque el tiempo de cobertura pasó. De los 912 del auto nuevo de Florencia, lo que corresponde a enero de 2029 todavía no está ganado: es prima no devengada, una reserva (se ve en <a href="11-reservas-e-inversiones.html">Reservas e inversiones</a>).</p></div><figure class="fig fig-esquema" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 520 250" role="img" aria-label="La póliza de auto de Florencia en 2028: del 15 de enero al 15 de agosto, 213 días con la prima de 684; del 15 de agosto al 31 de diciembre, 139 días con la de 912. La prima devengada en 2028 es 398,07 más 346,36, es decir 744,43, y la exposición 0,96 pólizas-año.">
+<defs></defs>
+<text x="20" y="26" text-anchor="start" class="t t-m" style="font-size:11px">1-1</text>
+<text x="500" y="26" text-anchor="end" class="t t-m" style="font-size:11px">31-12</text>
+<path d="M20 36 L500 36" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="38.36065573770492" y="56" width="279.344262295082" height="60" rx="9" class="c-red"/>
+<text x="178.0327868852459" y="74" text-anchor="middle" class="t t-b" style="font-size:12px">Sedán: 213 días</text>
+<text x="178.0327868852459" y="90" text-anchor="middle" class="t" style="font-size:12px">684 × 213 ÷ 366</text>
+<text x="178.0327868852459" y="106" text-anchor="middle" class="t" style="font-size:12px">398,07</text>
+<rect x="317.7049180327869" y="56" width="182.2950819672131" height="60" rx="9" class="c-enl"/>
+<text x="408.8524590163935" y="74" text-anchor="middle" class="t t-b" style="font-size:12px">SUV: 139 días</text>
+<text x="408.8524590163935" y="90" text-anchor="middle" class="t" style="font-size:12px">912 × 139 ÷ 366</text>
+<text x="408.8524590163935" y="106" text-anchor="middle" class="t" style="font-size:12px">346,36</text>
+<text x="38.36065573770492" y="134" text-anchor="middle" class="t t-m" style="font-size:11px">15-1</text>
+<text x="317.7049180327869" y="134" text-anchor="middle" class="t t-m" style="font-size:11px">15-8</text>
+<rect x="20" y="150" width="235" height="56" rx="9" class="d-sis"/>
+<text x="137.5" y="174" text-anchor="middle" class="t t-b" style="font-size:13px">Prima devengada 2028</text>
+<text x="137.5" y="191" text-anchor="middle" class="t" style="font-size:13px">744,43</text>
+<rect x="265" y="150" width="235" height="56" rx="9" class="caja"/>
+<text x="382.5" y="174" text-anchor="middle" class="t t-b" style="font-size:12px">Exposición 2028</text>
+<text x="382.5" y="190" text-anchor="middle" class="t" style="font-size:12px">352 ÷ 366 = 0,96 póliza-año</text>
+<text x="260" y="232" text-anchor="middle" class="t t-m" style="font-size:12px">lo de enero de 2029 ya es del año siguiente</text>
+</svg></div><figcaption><b>Prima devengada de una póliza con cambio a mitad de año.</b> La barra roja es el sedán y la verde el SUV. En 2028 se devengan 398,07 + 346,36 = <b>744,43</b> dólares, no los 912 de la prima nueva ni los 684 de la original.</figcaption></figure><div class="prose"><p>En Seguros Ejemplo, 2028 fue así (cifras simuladas, millones de dólares):</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>Cómo se calcula</th><th>2028</th></tr></thead><tbody><tr><td>Primas emitidas brutas</td><td>Todo lo vendido</td><td>300</td></tr><tr><td>Primas retenidas</td><td>Emitidas − cedidas al reaseguro (50)</td><td>250</td></tr><tr><td>Prima devengada retenida</td><td>La parte ganada de las retenidas</td><td><b>240</b></td></tr><tr><td><b>Siniestralidad</b> (<i>loss ratio</i>)</td><td>Siniestros incurridos 150 ÷ 240</td><td><b>62,5 %</b></td></tr><tr><td>Gastos de adquisición</td><td>52,8 ÷ 240</td><td>22 %</td></tr><tr><td>Gastos de administración</td><td>33,6 ÷ 240</td><td>14 %</td></tr><tr><td><b>Índice combinado</b> (<i>combined ratio</i>)</td><td>La suma de las tres</td><td><b>98,5 %</b></td></tr></tbody></table></div><p>Bajo el 100 %, el negocio técnico gana: aquí 3,6 millones antes de sumar las inversiones.</p><p>Dos indicadores explican de dónde viene la siniestralidad:</p><ul><li><b>Frecuencia</b> (<i>frequency</i>): siniestros ÷ pólizas-año.</li><li><b>Severidad</b> (<i>severity</i>): costo total ÷ número de siniestros.</li></ul><p>Multiplicadas dan el costo esperado por póliza-año, o <b>prima pura</b> (<i>pure premium</i>). Un segmento de ejemplo con 1 000 pólizas-año, 120 siniestros y costo medio de 1 500 tiene frecuencia del 12 %, severidad de 1 500 y prima pura de 180. Si la frecuencia sube, hay más choques; si sube la severidad, cada uno cuesta más (repuestos, por ejemplo): la causa del 6 % de aumento que verá Florencia en su renovación.</p><p>La <b>retención</b> (<i>retention</i>) es la parte de las pólizas que vencen y se renuevan. La <b>persistencia</b> (<i>persistency</i>), más usada en vida, es la parte de las pólizas que siguen vigentes después de un tiempo (un año, cinco años).</p></div></section>
+<section><h2>El almacén de datos y el lago: fotografías de la cartera y la historia de cada póliza</h2><div class="prose"><p>El <i>core</i> está hecho para atender una póliza a la vez, no para recorrer medio millón. Por eso los datos se copian a otro lugar:</p><ul><li>El <b>lago de datos</b> (<i>data lake</i>) guarda lo que llega tal como llega, incluidos documentos, fotos y señales de la app.</li><li>El <b>almacén de datos</b> (<i>data warehouse</i>) guarda datos limpios, con definiciones acordadas y tablas preparadas para consultar.</li></ul></div><figure class="fig fig-arquitectura" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 520 330" role="img" aria-label="Los datos salen de core, siniestros, reaseguro, contabilidad y canales; entran sin cambios al lago y después se limpian en el almacén, con fotografías mensuales de la cartera; de ahí salen los tableros, los modelos y los reportes.">
+<defs><marker id="sg14-3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="6" y="10" width="104" height="42" rx="9" class="c-enl"/>
+<text x="58.0" y="35" text-anchor="middle" class="t t-b" style="font-size:12px">Core</text>
+<path d="M110 31 L146 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="6" y="62" width="104" height="42" rx="9" class="c-enl"/>
+<text x="58.0" y="87" text-anchor="middle" class="t t-b" style="font-size:12px">Siniestros</text>
+<path d="M110 83 L146 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="6" y="114" width="104" height="42" rx="9" class="c-enl"/>
+<text x="58.0" y="139" text-anchor="middle" class="t t-b" style="font-size:12px">Reaseguro</text>
+<path d="M110 135 L146 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="6" y="166" width="104" height="42" rx="9" class="c-enl"/>
+<text x="58.0" y="191" text-anchor="middle" class="t t-b" style="font-size:12px">Contabilidad</text>
+<path d="M110 187 L146 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="6" y="218" width="104" height="42" rx="9" class="c-apl"/>
+<text x="58.0" y="243" text-anchor="middle" class="t t-b" style="font-size:12px">App y canales</text>
+<path d="M110 239 L146 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="150" y="100" width="100" height="80" rx="9" class="c-tra"/>
+<text x="200.0" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">Lago</text>
+<text x="200.0" y="144" text-anchor="middle" class="t" style="font-size:12px">crudo, tal</text>
+<text x="200.0" y="160" text-anchor="middle" class="t" style="font-size:12px">como llega</text>
+<path d="M250 140 L278 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="282" y="70" width="116" height="140" rx="9" class="c-red"/>
+<text x="340.0" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">Almacén</text>
+<text x="340.0" y="128" text-anchor="middle" class="t" style="font-size:12px">limpio y</text>
+<text x="340.0" y="144" text-anchor="middle" class="t" style="font-size:12px">con reglas</text>
+<text x="340.0" y="160" text-anchor="middle" class="t" style="font-size:12px">fotos de</text>
+<text x="340.0" y="176" text-anchor="middle" class="t" style="font-size:12px">cada mes</text>
+<rect x="428" y="52" width="86" height="50" rx="9" class="d-sis"/>
+<text x="471.0" y="81" text-anchor="middle" class="t t-b" style="font-size:12px">Tableros</text>
+<path d="M398 140 L424 77" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="428" y="120" width="86" height="50" rx="9" class="c-fis"/>
+<text x="471.0" y="149" text-anchor="middle" class="t t-b" style="font-size:12px">Modelos</text>
+<path d="M398 140 L424 145" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<rect x="428" y="188" width="86" height="50" rx="9" class="caja"/>
+<text x="471.0" y="217" text-anchor="middle" class="t t-b" style="font-size:12px">Reportes</text>
+<path d="M398 140 L424 213" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-3-muted)"/>
+<text x="260" y="300" text-anchor="middle" class="t t-m" style="font-size:12px">de noche, después del cierre del core (22:00–02:00)</text>
+</svg></div><figcaption><b>De los sistemas a los tableros.</b> La copia se hace después del cierre nocturno del <i>core</i>. Si se hace antes, faltan las pólizas del día y el total no cuadra: el mismo error del <a href="13-regulacion-y-cumplimiento.html">laboratorio del reporte regulatorio</a>.</figcaption></figure><div class="prose"><p>Dos costumbres que el seguro necesita:</p><ul><li><b>Fotografías</b> (<i>snapshots</i>): cada fin de mes se guarda cómo estaba la cartera. Así puedes decir cuántas pólizas había el 30 de junio aunque después se hayan cambiado.</li><li><b>Historia</b>: en lugar de sobrescribir, cada cambio agrega una fila con fecha de inicio y de fin, como las versiones de la póliza. Sin ella, el siniestro de mayo se asociaría al SUV que Florencia compró en agosto.</li></ul><p>Las reglas de integración y las herramientas generales están en <a href="https://aaramirez.github.io/ingenieria-de-datos/temario.html" target="_blank" rel="noopener">Ingeniería de datos</a>. Para intercambiar datos entre empresas del sector existe <b>ACORD</b> (<i>Association for Cooperative Operations Research and Development</i>, asociación para la investigación y el desarrollo de operaciones cooperativas), una organización que define estándares de datos y formularios de seguros.</p></div></section>
+<section><h2>Analítica por área: comercial, suscripción, siniestros, finanzas y servicio</h2><div class="prose"><p>El mismo dato se mira distinto según la pregunta:</p><div class="tbl"><table><thead><tr><th>Área</th><th>Preguntas</th><th>Indicadores</th></tr></thead><tbody><tr><td><b>Comercial</b></td><td>¿Qué canal trae buen negocio?</td><td>Primas, costo de adquisición, siniestralidad por canal</td></tr><tr><td><b>Suscripción</b></td><td>¿Qué riesgos estamos aceptando?</td><td>Mezcla de la cartera, frecuencia por segmento</td></tr><tr><td><b>Siniestros</b></td><td>¿Cuánto tardamos y cuánto cuesta?</td><td>Tiempo de ciclo, costo medio, reapertura, recobros</td></tr><tr><td><b>Finanzas</b></td><td>¿Cuánto ganamos y cuánto reservamos?</td><td>Devengado, combinado, cuadre con contabilidad</td></tr><tr><td><b>Servicio</b></td><td>¿Quién está insatisfecho?</td><td>Contactos repetidos, reclamos, retención</td></tr></tbody></table></div><p>La analítica tiene niveles: <b>descriptiva</b> (qué pasó), <b>diagnóstica</b> (por qué), <b>predictiva</b> (qué pasará) y <b>prescriptiva</b> (qué hacer). Un tablero suele ser lo primero; los modelos de la sección siguiente, lo tercero.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tablero de la cartera</h3></div><p class="hint">Filtra la cartera por ramo, canal y región, y mira primas, siniestralidad y renovación. Después siembra errores de datos, de uno en uno, y observa cuánto se desvían las cifras y si el total lo delata.</p><style>
+[id="14-lab-1"] .sg14a-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:8px 0}
+[id="14-lab-1"] .sg14a-k{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px}
+[id="14-lab-1"] .sg14a-k b{display:block;font:700 1.25rem var(--f-mono);color:var(--accent)}
+[id="14-lab-1"] .sg14a-k small{color:var(--muted)}
+[id="14-lab-1"] .sg14a-bar{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:.84rem;margin:3px 0}
+[id="14-lab-1"] .sg14a-t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+[id="14-lab-1"] .sg14a-t i{display:block;height:100%;background:var(--accent)}
+[id="14-lab-1"] .sg14a-err label{display:block;font-size:.9rem;padding:2px 0}
+</style>
+<div class="opciones">
+<label>Ramo <select id="sg14a-ramo"></select></label>
+<label>Canal <select id="sg14a-canal"></select></label>
+<label>Región <select id="sg14a-reg"></select></label>
+</div>
+<div class="sg14a-kpis" id="sg14a-kpis" aria-live="polite"></div>
+<div id="sg14a-bars"></div>
+<p class="hint">Siembra errores de datos y compara con el tablero limpio:</p>
+<div class="sg14a-err">
+<label><input type="checkbox" id="sg14a-e1"> Pólizas cargadas dos veces (autos, digital directo)</label>
+<label><input type="checkbox" id="sg14a-e2"> Siniestros sin póliza: no se cruzan y desaparecen del tablero</label>
+<label><input type="checkbox" id="sg14a-e3"> Canal mal codificado: ventas del banco anotadas como agentes</label>
+<label><input type="checkbox" id="sg14a-e4"> Pólizas sin cliente: la renovación no las reconoce</label>
+</div>
+<div class="readout texto" id="sg14a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula exposición y siniestralidad en una cartera sintética</h3></div><p>Vas a generar 5 000 pólizas y sus siniestros, calcular frecuencia y severidad por canal, y ensuciar los datos. Necesitas Python 3 y la biblioteca pandas.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv cartera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cartera\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install pandas numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv cartera</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source cartera/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install pandas numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>cartera.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln"></span>
+<span class="ln">rng = np.random.default_rng(2028)</span>
+<span class="ln">INICIO, FIN = pd.Timestamp("2028-01-01"), pd.Timestamp("2028-12-31")</span>
+<span class="ln"></span>
+<span class="ln"># 1. Pólizas sintéticas de auto, cada una de un año</span>
+<span class="ln">n = 5000</span>
+<span class="ln">polizas = pd.DataFrame({</span>
+<span class="ln">    "poliza": range(1, n + 1),</span>
+<span class="ln">    "canal": rng.choice(["corredores", "banco", "agentes", "digital"], n, p=[.45, .25, .2, .1]),</span>
+<span class="ln">    "desde": INICIO + pd.to_timedelta(rng.integers(-365, 366, n), unit="D"),</span>
+<span class="ln">    "prima": rng.normal(750, 90, n).round(2),</span>
+<span class="ln">})</span>
+<span class="ln">polizas["hasta"] = polizas["desde"] + pd.DateOffset(years=1)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Exposición en 2028: la parte del año de cada póliza que cae dentro</span>
+<span class="ln">dias = (polizas["hasta"].clip(upper=FIN + pd.Timedelta(days=1))</span>
+<span class="ln">        - polizas["desde"].clip(lower=INICIO)).dt.days.clip(lower=0)</span>
+<span class="ln">dur = (polizas["hasta"] - polizas["desde"]).dt.days</span>
+<span class="ln">polizas["exposicion"] = dias / dur</span>
+<span class="ln">polizas["devengada"] = polizas["prima"] * polizas["exposicion"]</span>
+<span class="ln"></span>
+<span class="ln"># 3. Siniestros: en promedio 30 por cada 100 pólizas-año, costo medio 1 500</span>
+<span class="ln">cuantos = rng.poisson(0.30 * polizas["exposicion"])</span>
+<span class="ln">siniestros = pd.DataFrame({"poliza": np.repeat(polizas["poliza"].to_numpy(), cuantos)})</span>
+<span class="ln">siniestros["monto"] = rng.gamma(2, 750, len(siniestros)).round(2)</span>
+<span class="ln"></span>
+<span class="ln">def indicadores(pol, sin):</span>
+<span class="ln">    cruce = sin.merge(pol[["poliza", "canal"]], on="poliza", how="left", indicator=True)</span>
+<span class="ln">    s = cruce[cruce["_merge"] == "both"].groupby("canal")["monto"].agg(["count", "sum"])</span>
+<span class="ln">    t = pol.groupby("canal")[["exposicion", "devengada"]].sum().join(s)</span>
+<span class="ln">    t["frecuencia_%"] = 100 * t["count"] / t["exposicion"]</span>
+<span class="ln">    t["severidad"] = t["sum"] / t["count"]</span>
+<span class="ln">    t["siniestralidad_%"] = 100 * t["sum"] / t["devengada"]</span>
+<span class="ln">    huerfanos = (cruce["_merge"] == "left_only").sum()</span>
+<span class="ln">    total = 100 * sin["monto"].sum() / pol["devengada"].sum()</span>
+<span class="ln">    return t[["exposicion", "devengada", "frecuencia_%", "severidad", "siniestralidad_%"]], huerfanos, total</span>
+<span class="ln"></span>
+<span class="ln">tabla, huerfanos, total = indicadores(polizas, siniestros)</span>
+<span class="ln">print(tabla.round(1).to_string())</span>
+<span class="ln">print("siniestros sin póliza:", huerfanos, "| siniestralidad total:", round(total, 1), "%")</span>
+<span class="ln"></span>
+<span class="ln"># 4. Ahora ensucia los datos</span>
+<span class="ln">sucios = siniestros.copy()</span>
+<span class="ln">sucios.loc[sucios.sample(frac=0.05, random_state=1).index, "poliza"] += 100000</span>
+<span class="ln">sucios = pd.concat([sucios, sucios.sample(frac=0.02, random_state=2)])</span>
+<span class="ln">tabla2, huerfanos2, total2 = indicadores(polizas, sucios)</span>
+<span class="ln">print("\ncon errores")</span>
+<span class="ln">print(tabla2.round(1).to_string())</span>
+<span class="ln">print("siniestros sin póliza:", huerfanos2, "| repetidos:", sucios.duplicated().sum(),</span>
+<span class="ln">      "| siniestralidad total:", round(total2, 1), "%")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cartera.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota la siniestralidad total con datos limpios y con errores.</span></li><li><span>Cambia <code>frac=0.05</code> por <code>frac=0.20</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> los siniestros sin póliza desaparecen del cruce por canal, así que casi todos los canales parecen mejores de lo que son (alguno puede subir porque los repetidos lo compensan), mientras el total, que suma todos los montos, sube. Con <code>frac=0.20</code> las dos vistas se separan mucho más. Contar huérfanos y repetidos en cada carga es un control barato.</p></div></section>
+<section><h2>Modelos que predicen: siniestro, abandono, venta cruzada y valor del cliente</h2><div class="prose"><p>Un <b>modelo</b> (<i>model</i>) es una fórmula aprendida de casos pasados que estima algo de un caso nuevo. En una aseguradora hay cuatro muy comunes:</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Pregunta</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Probabilidad de siniestro</td><td>¿Cuánto costará este riesgo?</td><td>Tarifa y suscripción</td></tr><tr><td><b>Abandono</b> (<i>churn</i>)</td><td>¿Se irá al renovar?</td><td>A quién contactar</td></tr><tr><td><b>Venta cruzada</b> (<i>cross-sell</i>)</td><td>¿Qué otro seguro le sirve?</td><td>Ofrecer hogar a quien tiene auto</td></tr><tr><td><b>Valor del cliente</b> (<i>customer lifetime value</i>)</td><td>¿Cuánto aportará en años?</td><td>Priorizar retención</td></tr></tbody></table></div><p>El abandono es un buen ejemplo de que el modelo no basta. Puntúa la renovación de Florencia, pero alguien decide qué hacer con el puntaje, y la compañía tiene que medir si el contacto sirvió.</p></div><figure class="fig fig-flujo" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 300" role="img" aria-label="Un modelo de abandono en ciclo: puntúa cada renovación, una regla decide a quién contactar, una persona u oferta actúa, se anota qué pasó y eso entrena la siguiente versión; un grupo sin contacto permite medir si el contacto sirvió.">
+<defs><marker id="sg14-4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="30" width="140" height="56" rx="9" class="c-apl"/>
+<text x="80.0" y="54" text-anchor="middle" class="t t-b" style="font-size:13px">Puntuar</text>
+<text x="80.0" y="71" text-anchor="middle" class="t" style="font-size:13px">¿se irá?</text>
+<rect x="180" y="30" width="140" height="56" rx="9" class="c-tra"/>
+<text x="250.0" y="54" text-anchor="middle" class="t t-b" style="font-size:13px">Decidir</text>
+<text x="250.0" y="71" text-anchor="middle" class="t" style="font-size:13px">regla y umbral</text>
+<rect x="350" y="30" width="140" height="56" rx="9" class="c-red"/>
+<text x="420.0" y="54" text-anchor="middle" class="t t-b" style="font-size:13px">Actuar</text>
+<text x="420.0" y="71" text-anchor="middle" class="t" style="font-size:13px">llamada u oferta</text>
+<rect x="350" y="170" width="140" height="56" rx="9" class="c-enl"/>
+<text x="420.0" y="194" text-anchor="middle" class="t t-b" style="font-size:13px">Anotar</text>
+<text x="420.0" y="211" text-anchor="middle" class="t" style="font-size:13px">¿se quedó?</text>
+<rect x="180" y="170" width="140" height="56" rx="9" class="c-fis"/>
+<text x="250.0" y="194" text-anchor="middle" class="t t-b" style="font-size:13px">Aprender</text>
+<text x="250.0" y="211" text-anchor="middle" class="t" style="font-size:13px">nueva versión</text>
+<rect x="10" y="170" width="140" height="56" rx="9" class="caja"/>
+<text x="80.0" y="194" text-anchor="middle" class="t t-b" style="font-size:11px">Grupo sin contacto</text>
+<text x="80.0" y="209" text-anchor="middle" class="t" style="font-size:11px">para comparar</text>
+<path d="M150 58 L176 58" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-4-muted)"/>
+<path d="M320 58 L346 58" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-4-muted)"/>
+<path d="M420 86 L420 166" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-4-muted)"/>
+<path d="M350 198 L324 198" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-4-muted)"/>
+<path d="M180 198 L154 198" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4"/>
+<path d="M250 170 L100 90" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#sg14-4-muted)"/>
+<path d="M80 86 L80 166" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#sg14-4-muted)"/>
+<text x="250" y="265" text-anchor="middle" class="t t-m" style="font-size:12px">sin el grupo de comparación no se sabe si la llamada retuvo</text>
+</svg></div><figcaption><b>Del puntaje a la acción.</b> El modelo puntúa, una regla decide, se actúa, se anota el resultado y se aprende. El grupo al que no se contacta es el que dice cuánto habría pasado sin hacer nada.</figcaption></figure><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Quién se va?</h3></div><p class="hint">Mueve el umbral de un modelo de abandono y los supuestos de la campaña. Mira a cuántos llamarías, cuántos se habrían quedado igual, cuántos retienes y si el dinero alcanza.</p><style>
+[id="14-lab-2"] canvas{width:100%;display:block}
+[id="14-lab-2"] .sg14b-tabla{overflow-x:auto}
+[id="14-lab-2"] table{border-collapse:collapse;font:500 .84rem var(--f-mono);width:100%}
+[id="14-lab-2"] td,[id="14-lab-2"] th{border:1px solid var(--line);padding:4px 8px;text-align:right}
+[id="14-lab-2"] td:first-child,[id="14-lab-2"] th:first-child{text-align:left}
+</style>
+<div class="ctls">
+<div class="ctl"><label for="sg14b-u">Umbral del puntaje</label><input type="range" id="sg14b-u" min="0" max="100" value="50"><output id="sg14b-uo"></output></div>
+<div class="ctl"><label for="sg14b-e">De los que se irían, la llamada retiene</label><input type="range" id="sg14b-e" min="0" max="60" value="25"><output id="sg14b-eo"></output></div>
+<div class="ctl"><label for="sg14b-c">Costo de cada llamada (USD)</label><input type="range" id="sg14b-c" min="1" max="30" value="6"><output id="sg14b-co"></output></div>
+<div class="ctl"><label for="sg14b-v">Valor de retener un cliente (USD)</label><input type="range" id="sg14b-v" min="50" max="600" step="10" value="250"><output id="sg14b-vo"></output></div>
+</div>
+<canvas id="sg14b-cv" height="190" role="img" aria-label="Distribución del puntaje de abandono de los clientes que se quedan y de los que se van, con la línea del umbral"></canvas>
+<div class="legend"><span><i style="background:var(--muted)"></i> se quedan</span><span><i style="background:var(--warm)"></i> se van</span></div>
+<div class="sg14b-tabla" id="sg14b-t"></div>
+<div class="readout texto" id="sg14b-out" aria-live="polite"></div></div><div class="prose"><p>Cuidado con lo que el modelo puede usar. Un precio o una oferta que perjudica a un grupo protegido es ilegal aunque el dato ayude a predecir, y las reglas se vieron en <a href="06-tarificacion-y-suscripcion.html">Tarificación y suscripción</a>. Cómo se construyen y evalúan estos modelos está en Datos e IA: por ejemplo, en <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a>, con <a href="https://aaramirez.github.io/aprendizaje-estadistico/03-clasificacion.html" target="_blank" rel="noopener">clasificación</a> y <a href="https://aaramirez.github.io/aprendizaje-estadistico/05-metricas.html" target="_blank" rel="noopener">métricas</a>.</p></div></section>
+<section><h2>Calidad de datos: la póliza sin cliente, el siniestro sin póliza y el número que no cuadra con contabilidad</h2><div class="prose"><p>La <b>calidad de datos</b> (<i>data quality</i>) se revisa en varias dimensiones: que no falte nada (completitud), que no esté dos veces (unicidad), que respete el formato y las reglas (validez) y que sea consistente entre sistemas. Tres problemas clásicos:</p><ul><li><b>La póliza sin cliente:</b> una migración dejó pólizas apuntando a un cliente que no existe. La app no puede mostrarlas y la renovación falla.</li><li><b>El siniestro sin póliza:</b> se abre el caso con un número mal escrito. El costo no se asigna a ningún ramo y la siniestralidad del canal parece mejor.</li><li><b>El número que no cuadra con contabilidad:</b> el tablero dice 242 de prima devengada y contabilidad 240. Alguien tiene que explicar los 2.</li></ul><p>El siniestro de Florencia enseña un caso más fino. Seguros Ejemplo pagó 2 570 al taller, cobró 2 870 a Seguros del Valle y le devolvió los 300 del deducible: el costo neto es cero. Si el recobro no está enlazado con el número de siniestro <code>SIN-2028-031542</code>, el tablero muestra 2 570 de costo donde no lo hay.</p><p>La defensa son reglas automáticas en cada carga (llaves, rangos, fechas en orden), un responsable por dato y la <b>conciliación</b> (<i>reconciliation</i>) diaria contra el libro mayor (<i>General Ledger</i>, GL). Contar registros en cada etapa detecta pérdidas y duplicados antes de que lleguen a una decisión.</p></div></section>
+<section><h2>IA generativa en seguros: leer documentos, resumir siniestros y asistir al suscriptor, con sus límites</h2><div class="prose"><p>La <b>IA generativa</b> (<i>generative AI</i>) produce texto a partir de instrucciones y documentos; los modelos que la mueven se llaman <b>modelos de lenguaje grandes</b> (<i>large language models</i>, <b>LLM</b>). En una aseguradora ayuda con trabajo de leer y escribir:</p><ul><li>Leer un parte, un presupuesto de taller o un informe médico y extraer campos.</li><li>Resumir un expediente de siniestro antes de que lo tome un ajustador.</li><li>Sugerir a un suscriptor qué pregunta falta en una solicitud de empresa.</li><li>Responder dudas del personal con el manual de coberturas como fuente.</li></ul></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 520 320" role="img" aria-label="IA generativa en un siniestro: el asistente lee el parte, las fotos y el presupuesto, extrae los campos y propone un resumen con citas; un ajustador los revisa contra los documentos antes de que nada entre al sistema de siniestros.">
+<defs><marker id="sg14-5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="6" y="30" width="130" height="100" rx="9" class="c-apl"/>
+<text x="71.0" y="60" text-anchor="middle" class="t t-b" style="font-size:12px">Documentos</text>
+<text x="71.0" y="76" text-anchor="middle" class="t" style="font-size:12px">parte, fotos,</text>
+<text x="71.0" y="92" text-anchor="middle" class="t" style="font-size:12px">presupuesto del</text>
+<text x="71.0" y="108" text-anchor="middle" class="t" style="font-size:12px">taller</text>
+<rect x="196" y="30" width="130" height="100" rx="9" class="c-red"/>
+<text x="261.0" y="60" text-anchor="middle" class="t t-b" style="font-size:12px">Asistente</text>
+<text x="261.0" y="76" text-anchor="middle" class="t" style="font-size:12px">extrae campos,</text>
+<text x="261.0" y="92" text-anchor="middle" class="t" style="font-size:12px">resume y cita</text>
+<text x="261.0" y="108" text-anchor="middle" class="t" style="font-size:12px">de dónde</text>
+<rect x="386" y="30" width="128" height="100" rx="9" class="c-tra"/>
+<text x="450.0" y="68" text-anchor="middle" class="t t-b" style="font-size:12px">Ajustador</text>
+<text x="450.0" y="84" text-anchor="middle" class="t" style="font-size:12px">revisa y</text>
+<text x="450.0" y="100" text-anchor="middle" class="t" style="font-size:12px">corrige</text>
+<path d="M136 80 L192 80" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-5-muted)"/>
+<path d="M326 80 L382 80" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-5-muted)"/>
+<rect x="386" y="190" width="128" height="60" rx="9" class="c-enl"/>
+<text x="450.0" y="216" text-anchor="middle" class="t t-b" style="font-size:12px">Sistema de</text>
+<text x="450.0" y="232" text-anchor="middle" class="t" style="font-size:12px">siniestros</text>
+<path d="M450 130 L450 186" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg14-5-muted)"/>
+<text x="410" y="162" text-anchor="middle" class="t t-m" style="font-size:11px">aprobado</text>
+<rect x="6" y="190" width="320" height="60" rx="9" class="d-sis"/>
+<text x="166.0" y="216" text-anchor="middle" class="t" style="font-size:12px">Registro: qué leyó, qué propuso,</text>
+<text x="166.0" y="232" text-anchor="middle" class="t" style="font-size:12px">qué cambió la persona y qué versión</text>
+<path d="M261 130 L200 186" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#sg14-5-muted)"/>
+<path d="M386 115 L320 186" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#sg14-5-muted)"/>
+<text x="260" y="290" text-anchor="middle" class="t t-m" style="font-size:11px">la decisión de pagar sigue siendo de una persona o de una regla escrita</text>
+</svg></div><figcaption><b>El asistente propone, la persona decide.</b> El asistente extrae y resume citando de qué documento sale cada dato; el ajustador verifica antes de que entre al sistema, y queda registrado qué propuso y qué cambió.</figcaption></figure><div class="prose"><p>Los límites son concretos. Un LLM puede <b>inventar</b> (<i>hallucination</i>) un dato con tono seguro, leer mal una cifra en una foto o seguir una instrucción escondida en un documento ajeno. Los datos de salud exigen controlar dónde se procesan. Y la ley empieza a mirar: el reglamento europeo de IA clasifica como de <b>alto riesgo</b> los sistemas para evaluar riesgo y fijar precios de personas en seguros de vida y salud. Las reglas de uso responsable están en <a href="https://aaramirez.github.io/ia-responsable/temario.html" target="_blank" rel="noopener">IA responsable</a>, y el funcionamiento de estos modelos en <a href="https://aaramirez.github.io/ia-generativa/temario.html" target="_blank" rel="noopener">IA generativa</a>.</p></div><div class="caso"><b>Un caso real</b><p>En una aseguradora mediana de la región, el modelo de abandono parecía un éxito: casi todos los contactados renovaban. Luego compararon con clientes parecidos a los que nadie llamó y la diferencia era pequeña: el equipo había llamado sobre todo a gente que se iba a quedar. Desde entonces reservan un grupo sin contacto en cada campaña.</p></div><div class="ml"><b>En la práctica</b><p>Antes de creer un indicador, pregunta: ¿cuál es el numerador, el denominador y la fecha de corte?, ¿es bruto o neto de reaseguro?, ¿cuadra con contabilidad? Si trabajas en una oficina o en atención, cada campo que llenas (canal, placa, número de siniestro) termina en un tablero.</p></div><div class="prose"><p><b>Lo que te llevas:</b> en seguros todo indicador se mide contra la exposición y solo vale si cuadra con contabilidad.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántas pólizas-año aporta en 2028 la póliza de Florencia?</summary><p>352 ÷ 366 = 0,96.</p></details><details><summary>¿Cuál es la diferencia entre prima emitida y devengada?</summary><p>La emitida es lo vendido; la devengada es la parte del tiempo de cobertura que ya pasó.</p></details><details><summary>Con 150 de siniestros, 240 de prima devengada retenida y 36 % de gastos, ¿cuál es el índice combinado?</summary><p>62,5 % + 36 % = 98,5 %.</p></details><details><summary>¿Por qué una foto de fin de mes es útil si el <i>core</i> ya tiene los datos?</summary><p>Porque el <i>core</i> muestra el presente; la foto conserva cómo estaba la cartera ese día.</p></details><details><summary>Un modelo de abandono acierta mucho. ¿Basta para saber que la campaña sirve?</summary><p>No: hay que comparar con un grupo sin contacto.</p></details><details><summary>¿Qué tiene que hacer una persona antes de que un dato extraído por IA entre al sistema?</summary><p>Comprobarlo contra el documento de origen.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un modelo lineal generalizado (GLM) y por qué se usa tanto para frecuencia y severidad?<small>Pista: busca «GLM frecuencia severidad seguros».</small></li><li>¿Qué significa la forma «triángulo de siniestros» y qué fechas usa?<small>Pista: busca «loss development triangle».</small></li><li>¿Qué es un catálogo de datos y quién lo mantiene?<small>Pista: busca «data catalog data governance insurance».</small></li><li>¿Cómo se estima, cliente por cliente, el efecto incremental (<i>uplift</i>) de una llamada, y no solo la probabilidad de que se vaya?<small>Pista: busca «uplift modeling».</small></li><li>¿Qué es la inyección de instrucciones (<i>prompt injection</i>) en un asistente que lee documentos?<small>Pista: busca «OWASP prompt injection».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank" rel="noopener">pandas: cómo empezar (inglés) <small>referencia</small></a><a class="vid" href="https://www.acord.org/standards-architecture/acord-data-standards" target="_blank" rel="noopener">ACORD: estándares de datos para seguros (inglés) <small>norma</small></a><a class="vid" href="https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en" target="_blank" rel="noopener">EIOPA: opinión sobre gobierno y gestión de riesgos de la IA (inglés) <small>norma</small></a><a class="vid" href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">Reglamento europeo de IA, anexo III: usos de alto riesgo (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const RAMOS=[['Autos',92,64,78],['Vida',58,22,90],['Salud',55,45,86],['Patrimoniales',35,19,82]];
+  const CANALES=[['Corredores',.45,1.04,1.032],['Bancaseguros',.25,.912,1.008],['Agentes',.15,.992,1.056],['Digital y comparadores',.08,1.088,.864],['Afinidad y masivos',.07,.976,.816]];
+  const REG=[['Norte',.30,.95],['Centro',.50,1.02],['Sur',.20,1.04]];
+  const base=[];
+  RAMOS.forEach((r,i)=>{const cel=[];CANALES.forEach((c,j)=>REG.forEach((g,k)=>cel.push({i,j,k,p:r[1]*c[1]*g[1],w:r[1]*c[1]*g[1]*c[2]*g[2],ret:r[3]*c[3]})));
+    const tw=cel.reduce((s,x)=>s+x.w,0);cel.forEach(x=>{x.s=r[2]*x.w/tw;base.push(x);});});
+  function datos(err){
+    return base.map(x=>{const y=Object.assign({},x);
+      if(err.e1&&y.i===0&&y.j===3){y.p*=1.35;}
+      if(err.e2){y.s*=0.94;}
+      if(err.e3&&y.j===1){y.mv=true;}
+      if(err.e4&&(y.j===4||y.j===0)){y.ret*=0.93;}
+      return y;}).map(y=>{if(y.mv){y.j=2;}return y;});
+  }
+  function agg(d,f){let p=0,s=0,r=0;d.forEach(x=>{if((f.i<0||x.i===f.i)&&(f.j<0||x.j===f.j)&&(f.k<0||x.k===f.k)){p+=x.p;s+=x.s;r+=x.ret*x.p;}});return {p,s,lr:p?s/p*100:0,ret:p?r/p:0};}
+  const fm=(n,d=1)=>n.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  function sel(id,arr){const e=$(id);e.innerHTML='<option value="-1">Todos</option>'+arr.map((a,i)=>'<option value="'+i+'">'+a[0]+'</option>').join('');e.addEventListener('change',draw);}
+  sel('#sg14a-ramo',RAMOS);sel('#sg14a-canal',CANALES);sel('#sg14a-reg',REG);
+  ['e1','e2','e3','e4'].forEach(e=>$('#sg14a-'+e).addEventListener('change',draw));
+  function draw(){
+    const f={i:+$('#sg14a-ramo').value,j:+$('#sg14a-canal').value,k:+$('#sg14a-reg').value};
+    const err={e1:$('#sg14a-e1').checked,e2:$('#sg14a-e2').checked,e3:$('#sg14a-e3').checked,e4:$('#sg14a-e4').checked};
+    const d=datos(err),a=agg(d,f),c=agg(datos({}),f);
+    const dif=(x,y,u,dec)=>Math.abs(x-y)<0.05?'igual que el limpio':(x>y?'+':'−')+fm(Math.abs(x-y),dec)+' '+u+' vs limpio';
+    $('#sg14a-kpis').innerHTML=[['Prima devengada retenida (M)',fm(a.p),dif(a.p,c.p,'M',1)],['Siniestros incurridos (M)',fm(a.s),dif(a.s,c.s,'M',1)],['Siniestralidad',fm(a.lr)+' %',dif(a.lr,c.lr,'puntos',1)],['Tasa de renovación',fm(a.ret)+' %',dif(a.ret,c.ret,'puntos',1)]].map(k=>'<div class="sg14a-k"><small>'+k[0]+'</small><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join('');
+    $('#sg14a-bars').innerHTML='<p class="hint">Siniestralidad por canal, con tus filtros de ramo y región:</p>'+CANALES.map((n,j)=>{const x=agg(d,{i:f.i,j,k:f.k});return '<div class="sg14a-bar"><span>'+n[0]+'</span><div class="sg14a-t"><i style="width:'+Math.min(100,x.lr)+'%"></i></div><span>'+(x.p?fm(x.lr)+' %':'sin datos')+'</span></div>';}).join('');
+    const all=agg(d,{i:-1,j:-1,k:-1});
+    const cuadra=Math.abs(all.p-240)<0.05&&Math.abs(all.s-150)<0.05;
+    $('#sg14a-out').innerHTML='<span>Total de la compañía en este tablero: prima '+fm(all.p)+' M y siniestros '+fm(all.s)+' M. Contabilidad dice 240,0 y 150,0.</span>'+(cuadra?(err.e3||err.e4?'<span class="warn">Los totales cuadran y aun así hay errores: cambia de canal y mira.</span>':'<span class="ok">Los totales cuadran con contabilidad.</span>'):'<span class="warn">No cuadra con contabilidad: algo del dato está mal.</span>');
+  }
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok}=window.Lab;
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const C=[];
+  for(let n=0;n<10000;n++){
+    const u=(rnd()+rnd()+rnd())/3;
+    const p=Math.min(.9,Math.max(.01,Math.pow(u,2.4)*0.82));
+    C.push({s:Math.min(100,Math.max(0,Math.round(p*125+(rnd()-.5)*14))),v:rnd()<p});
+  }
+  const hS=new Array(21).fill(0),hV=new Array(21).fill(0);
+  C.forEach(c=>{(c.v?hV:hS)[Math.min(20,Math.floor(c.s/5))]++;});
+  const fm=n=>Math.round(n).toLocaleString('es');
+  function draw(){
+    const u=+$('#sg14b-u').value,e=+$('#sg14b-e').value/100,co=+$('#sg14b-c').value,va=+$('#sg14b-v').value;
+    $('#sg14b-uo').textContent=u;$('#sg14b-eo').textContent=Math.round(e*100)+' %';$('#sg14b-co').textContent=co;$('#sg14b-vo').textContent=va;
+    let ll=0,vl=0,tv=0;C.forEach(c=>{if(c.v)tv++;if(c.s>=u){ll++;if(c.v)vl++;}});
+    const ret=vl*e,fuga=vl-ret,quedan=ll-vl,no=tv-vl;
+    const neto=ret*va-ll*co;
+    const cv=$('#sg14b-cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=190;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const max=Math.max(...hS,...hV),bw=(W-20)/21;
+    for(let i=0;i<21;i++){
+      const x=10+i*bw;
+      g.fillStyle=tok('--muted');const a=hS[i]/max*(H-40);g.fillRect(x,H-22-a,bw/2-1,a);
+      g.fillStyle=tok('--warm');const b=hV[i]/max*(H-40);g.fillRect(x+bw/2,H-22-b,bw/2-1,b);
+    }
+    const xu=10+u/105*(W-20);g.strokeStyle=tok('--accent');g.lineWidth=2;g.beginPath();g.moveTo(xu,6);g.lineTo(xu,H-20);g.stroke();
+    g.fillStyle=tok('--muted');g.font='12px sans-serif';g.textAlign='center';[0,25,50,75,100].forEach(v=>g.fillText(v,10+v/105*(W-20),H-6));
+    $('#sg14b-t').innerHTML='<table><tr><th>de 10 000 renovaciones</th><th>clientes</th></tr>'+
+      '<tr><td>Llamarías a</td><td>'+fm(ll)+'</td></tr>'+
+      '<tr><td>… que se iban a quedar igual</td><td>'+fm(quedan)+'</td></tr>'+
+      '<tr><td>… que retienes con la llamada</td><td>'+fm(ret)+'</td></tr>'+
+      '<tr><td>… que se van igual, aun llamados</td><td>'+fm(fuga)+'</td></tr>'+
+      '<tr><td>Se van sin que los llames</td><td>'+fm(no)+'</td></tr></table>';
+    $('#sg14b-out').innerHTML='<span>Sin campaña se irían '+fm(tv)+' de 10 000. Con ella, '+fm(tv-ret)+'.</span><span>Ganancia: '+fm(ret)+' × '+va+' − '+fm(ll)+' × '+co+' = <b>'+(neto<0?'−':'')+'USD '+fm(Math.abs(neto))+'</b></span>'+(neto<0?'<span class="warn">Con este umbral la campaña pierde dinero.</span>':'');
+  }
+  ['#sg14b-u','#sg14b-e','#sg14b-c','#sg14b-v'].forEach(i=>$(i).addEventListener('input',draw));
+  window.addEventListener('resize',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

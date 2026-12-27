@@ -9,3 +9,34 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/seguros/temario.md)
+
+## Parte 1 · El negocio del seguro
+
+- [01. Qué es el seguro](https://aaramirez.github.io/seguros/01-que-es-el-seguro.md)
+- [02. Ramos y productos](https://aaramirez.github.io/seguros/02-ramos-y-productos.md)
+- [03. La aseguradora por dentro](https://aaramirez.github.io/seguros/03-la-aseguradora-por-dentro.md)
+
+## Parte 2 · La póliza y el siniestro
+
+- [04. El ciclo de la póliza](https://aaramirez.github.io/seguros/04-el-ciclo-de-la-poliza.md)
+- [05. El core de seguros](https://aaramirez.github.io/seguros/05-el-core-de-seguros.md)
+- [06. Tarificación y suscripción](https://aaramirez.github.io/seguros/06-tarificacion-y-suscripcion.md)
+- [07. Siniestros](https://aaramirez.github.io/seguros/07-siniestros.md)
+
+## Parte 3 · Llegar al cliente
+
+- [08. Canales y distribución](https://aaramirez.github.io/seguros/08-canales-y-distribucion.md)
+- [09. Servicio al asegurado](https://aaramirez.github.io/seguros/09-servicio-al-asegurado.md)
+
+## Parte 4 · El dinero, el riesgo y las reglas
+
+- [10. Reaseguro](https://aaramirez.github.io/seguros/10-reaseguro.md)
+- [11. Reservas e inversiones](https://aaramirez.github.io/seguros/11-reservas-e-inversiones.md)
+- [12. Solvencia e IFRS 17](https://aaramirez.github.io/seguros/12-solvencia-e-ifrs-17.md)
+- [13. Regulación y cumplimiento](https://aaramirez.github.io/seguros/13-regulacion-y-cumplimiento.md)
+
+## Parte 5 · Datos, fraude e innovación
+
+- [14. Datos y analítica](https://aaramirez.github.io/seguros/14-datos-y-analitica.md)
+- [15. Fraude en seguros](https://aaramirez.github.io/seguros/15-fraude-en-seguros.md)
+- [16. Insurtech](https://aaramirez.github.io/seguros/16-insurtech.md)

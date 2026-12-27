@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El core de seguros · Cómo funciona una aseguradora · Cómo funciona una aseguradora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Una aseguradora por dentro, contada para cualquier área: cómo gana dinero quien cobra hoy y paga mañana, los ramos de vida, salud, autos y patrimoniales, las áreas y el mapa de sistemas, el ciclo de la póliza y del siniestro, los canales, el reaseguro, las reservas, la solvencia e IFRS 17, la regulación, los datos, el fraude y las insurtech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-core-de-seguros">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona una <b>aseguradora</b></a><span class="eyebrow">Curso visual e interactivo · Seguros</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 16</span><h1>El core de seguros: el sistema que administra las pólizas</h1><p class="lede">Domingo 14 de enero de 2029, 22:00. Mientras Florencia duerme, el sistema central de Seguros Ejemplo renueva su seguro de auto junto a unas 1 400 pólizas más. Este capítulo abre ese sistema: qué guarda, cómo se le enseñan productos nuevos, qué hace cada noche y por qué cuesta tanto cambiarlo.</p><p class="descargas"><a href="05-el-core-de-seguros.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 14 de enero de 2029, 22:00. La póliza <code>AU-2028-104733</code> de Florencia termina esta medianoche. Un mes antes, Seguros Ejemplo le envió el aviso de renovación con la oferta para el año siguiente: 889,38 dólares de prima neta, con un 6 % más por el costo de los repuestos y un 8 % menos por la app de manejo que activó al cambiar de auto. Ella no objetó. Ahora empieza el proceso nocturno, y en las próximas horas la oferta se convierte en póliza vigente sin que nadie toque nada.</p><p>Néstor Galván, el arquitecto de sistemas de la compañía, mira la pantalla de control: «Si mañana choca, lo primero que hará el sistema de siniestros es preguntarle al <i>core</i> si tenía cobertura ese día. Esta noche se escribe la respuesta».</p></div><div class="analogia"><b>Imagínalo así</b><p>El <i>core</i> es como el registro de la propiedad de la aseguradora. La web, el corredor, el centro de contacto y el sistema de siniestros pueden pedir una copia o solicitar un cambio, pero el asiento oficial está en un solo lugar. Si cada uno guardara su versión de la póliza, a la primera discusión habría cuatro respuestas distintas a la pregunta «¿estaba asegurado?».</p></div></section>
+<section><h2>Qué hace el <i>core</i>: productos, pólizas, versiones, primas, documentos y la cartera vigente</h2><div class="prose"><p>El <b><i>core</i> de seguros</b> (<i>insurance core system</i>) es el conjunto de sistemas donde nace, cambia y termina cada contrato. En Seguros Ejemplo guarda y gobierna seis cosas:</p><ul><li><b>Productos:</b> las reglas de cada seguro que se vende (coberturas, límites, deducibles, quién puede contratarlo, cuánto cuesta).</li><li><b>Pólizas:</b> cada contrato concreto, con su <b>tomador</b> (<i>policyholder</i>, quien firma y paga), su asegurado, el bien asegurado y la vigencia. Son unas 520 000 vigentes.</li><li><b>Versiones:</b> cada cambio de la póliza, con la fecha desde la que rige.</li><li><b>Primas:</b> lo que el cliente debe, en cuántas cuotas y qué se ha cobrado.</li><li><b>Documentos:</b> la carátula, las condiciones, el certificado, la carta de renovación.</li><li><b>La cartera vigente</b> (<i>in-force book</i>): la lista de todo lo que está asegurado hoy, que alimenta reservas, reaseguro y reportes.</li></ul><p>La idea que sostiene todo es que la póliza no se sobrescribe. Cuando Florencia cambió de auto el 15 de agosto de 2028, el <i>core</i> no borró el sedán para poner la SUV: cerró una versión y abrió otra. Así puede contestar dos preguntas distintas: qué dice la póliza hoy y qué decía el día del choque, el 9 de mayo de 2028.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 240" role="img" aria-label="Línea de tiempo de la póliza de auto de Florencia: versión 1, emisión del sedán desde el 15 de enero de 2028 con prima 684; versión 2, endoso a la SUV desde el 15 de agosto de 2028 con prima 912; versión 3, renovación desde el 15 de enero de 2029 con prima 889,38. El choque del 9 de mayo de 2028 se evalúa contra la versión 1.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="20" y="22" text-anchor="start" class="t t-m">Tiempo →</text>
+<path d="M20 36 L600 36" class="ln" style="fill:none"/>
+<path d="M20 30 L20 120" class="ln ln-d" style="fill:none"/>
+<text x="24" y="52" text-anchor="start" class="t t-s">15 ene 2028</text>
+<path d="M285 30 L285 120" class="ln ln-d" style="fill:none"/>
+<text x="289" y="52" text-anchor="start" class="t t-s">15 ago 2028</text>
+<path d="M470 30 L470 120" class="ln ln-d" style="fill:none"/>
+<text x="474" y="52" text-anchor="start" class="t t-s">15 ene 2029</text>
+<rect x="22" y="62" width="259" height="52" rx="9" class="c-apl"/>
+<text x="151.5" y="84.0" text-anchor="middle" class="t t-b">v1 emisión: sedán 2023</text>
+<text x="151.5" y="101.0" text-anchor="middle" class="t t-s">prima 684,00 · deducible 300</text>
+<rect x="287" y="62" width="179" height="52" rx="9" class="c-tra"/>
+<text x="376.5" y="84.0" text-anchor="middle" class="t t-b">v2 endoso: SUV 2027</text>
+<text x="376.5" y="101.0" text-anchor="middle" class="t t-s">prima 912,00</text>
+<rect x="472" y="62" width="130" height="52" rx="9" class="c-enl"/>
+<text x="537.0" y="84.0" text-anchor="middle" class="t t-b">v3 renovación</text>
+<text x="537.0" y="101.0" text-anchor="middle" class="t t-s">889,38</text>
+<path d="M175 176 L175 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#sg05-red)"/>
+<rect x="60" y="178" width="230" height="52" rx="9" class="caja"/>
+<text x="175.0" y="200.0" text-anchor="middle" class="t t-b">Choque del 9 may 2028</text>
+<text x="175.0" y="217.0" text-anchor="middle" class="t t-s">se evalúa contra v1</text>
+<rect x="340" y="178" width="260" height="52" rx="9" class="caja"/>
+<text x="470.0" y="200.0" text-anchor="middle" class="t t-b">Se paga el taller el 2 jun</text>
+<text x="470.0" y="217.0" text-anchor="middle" class="t t-s">las versiones no se borran</text>
+</svg></div><figcaption><b>Una póliza, tres versiones.</b> La barra de arriba es el tiempo. Cada versión rige desde su fecha efectiva hasta que la siguiente la reemplaza: la emisión con el sedán (684,00), el <b>endoso</b> (<i>endorsement</i>, un cambio a la póliza vigente) con la SUV (912,00) y la renovación (889,38). Un siniestro del 9 de mayo se evalúa contra la primera, aunque se pague en julio.</figcaption></figure><div class="prose"><p>Cada versión suele tener <b>dos fechas</b>: la <b>efectiva</b> (<i>effective date</i>), desde la que vale el cambio, y la de <b>registro</b> (<i>transaction date</i>), cuando se anotó en el sistema. Si un corredor avisa hoy que el cliente cambió de dirección hace diez días, las dos fechas difieren, y el sistema tiene que saber recalcular la prima de esos diez días. A esa forma de guardar la historia se la llama <b>modelo bitemporal</b> (<i>bitemporal model</i>). La práctica para programarlo está en el <a href="04-el-ciclo-de-la-poliza.html">capítulo 4</a>; la de aquí mira qué pasa cuando esa historia se pierde.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una póliza en JSON y una migración que pierde la historia</h3></div><p>Vas a guardar las tres versiones de la póliza de Florencia como <b>JSON</b> (<i>JavaScript Object Notation</i>, texto con pares «nombre: valor» que casi todo sistema sabe leer), preguntar qué decía un día y simular una migración mal hecha. Solo necesitas Python 3. Guarda este programa como <code>poliza.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import json</span>
+<span class="ln"></span>
+<span class="ln">POLIZA = json.loads('''{</span>
+<span class="ln"> "numero": "AU-2028-104733",</span>
+<span class="ln"> "versiones": [</span>
+<span class="ln">  {"desde": "2028-01-15", "tipo": "emision", "auto": "sedan 2023", "prima_neta": 684.00},</span>
+<span class="ln">  {"desde": "2028-08-15", "tipo": "endoso", "auto": "SUV 2027", "prima_neta": 912.00},</span>
+<span class="ln">  {"desde": "2029-01-15", "tipo": "renovacion", "auto": "SUV 2027", "prima_neta": 889.38}</span>
+<span class="ln"> ]</span>
+<span class="ln">}''')</span>
+<span class="ln"></span>
+<span class="ln">def vigente(poliza, fecha):</span>
+<span class="ln">    validas = [v for v in poliza["versiones"] if v["desde"] &lt;= fecha]</span>
+<span class="ln">    if not validas:</span>
+<span class="ln">        return "sin cobertura"</span>
+<span class="ln">    v = validas[-1]</span>
+<span class="ln">    return f"{v['auto']}, prima {v['prima_neta']:.2f} ({v['tipo']})"</span>
+<span class="ln"></span>
+<span class="ln"># Migración descuidada: solo se copia la última versión al sistema nuevo</span>
+<span class="ln">nueva = {"numero": POLIZA["numero"], "versiones": POLIZA["versiones"][-1:]}</span>
+<span class="ln"></span>
+<span class="ln">for fecha in ["2028-05-09", "2028-09-01", "2029-02-01"]:</span>
+<span class="ln">    print(fecha, "| viejo:", vigente(POLIZA, fecha), "| nuevo:", vigente(nueva, fecha))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python poliza.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 poliza.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira qué responde cada sistema para el 9 de mayo de 2028, el día del choque.</span></li><li><span>Agrega al final una conciliación que compare, para los dos sistemas, el número de versiones y la suma de <code>prima_neta</code>.</span></li><li><span>Cambia <code>[-1:]</code> por <code>[:]</code> y vuelve a ejecutar.</span></li></ol><p><b>Qué observar:</b> para febrero de 2029 los dos coinciden, así que una revisión de la cartera «de hoy» daría la migración por buena. Para mayo de 2028 el sistema nuevo dice que no había cobertura, y el siniestro quedaría sin poder pagarse. Una conciliación también tiene que comparar la historia.</p></div></section>
+<section><h2>El PAS y la facturación y cobranza: dos piezas que van juntas</h2><div class="prose"><p>La pieza que lleva las pólizas se llama <b>PAS</b> (<i>Policy Administration System</i>, sistema de administración de pólizas). La que lleva el dinero es la de <b>facturación y cobranza</b> (<i>billing and collections</i>). Suelen venderse como módulos de una misma familia, y Seguros Ejemplo compró las dos al mismo proveedor en 2012.</p><p>El PAS decide <b>cuánto</b> se debe: emite, endosa, renueva y cancela. Facturación decide <b>cómo y cuándo</b> se cobra: parte la prima en cuotas, envía el débito al banco, recibe la respuesta, reintenta y registra lo pendiente. En la póliza de auto de Florencia, la prima neta de 684,00 más el impuesto del 10 % suman 752,40, que facturación parte en 12 cuotas de 62,70 con débito automático en su cuenta de Banco Ejemplo.</p><p>Las dos piezas se hablan todo el tiempo. Cuando cambió de auto, el PAS calculó la diferencia por <b>prorrata</b> (<i>pro rata</i>, la parte proporcional al tiempo que queda): (912 − 684) × 153 ÷ 366 = 95,31, más 9,53 de impuesto. Facturación recibió 104,84 y los sumó a la cuota de septiembre, que ese mes fue de 167,54 (62,70 + 104,84). Y al revés: si facturación avisa que una cuota lleva demasiado tiempo sin pago, el PAS cambia el estado de la póliza a suspendida o anulada.</p></div><figure class="fig fig-flujo" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 280" role="img" aria-label="Secuencia entre el PAS, facturación y Banco Ejemplo: el PAS indica que se deben 752,40 en 12 cuotas, facturación envía el débito de 62,70, el banco responde si se pagó y, si hay mora, facturación avisa al PAS para suspender.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="20" y="20" width="180" height="60" rx="9" class="c-apl"/>
+<text x="110.0" y="46.0" text-anchor="middle" class="t t-b">PAS</text>
+<text x="110.0" y="63.0" text-anchor="middle" class="t t-s">emite, endosa, renueva</text>
+<rect x="230" y="20" width="160" height="60" rx="9" class="c-tra"/>
+<text x="310.0" y="46.0" text-anchor="middle" class="t t-b">Facturación</text>
+<text x="310.0" y="63.0" text-anchor="middle" class="t t-s">cuotas y cobranza</text>
+<rect x="440" y="20" width="160" height="60" rx="9" class="c-red"/>
+<text x="520.0" y="46.0" text-anchor="middle" class="t t-b">Banco Ejemplo</text>
+<text x="520.0" y="63.0" text-anchor="middle" class="t t-s">débito automático</text>
+<path d="M110 82 L110 250" class="vida" style="fill:none"/>
+<path d="M310 82 L310 250" class="vida" style="fill:none"/>
+<path d="M520 82 L520 250" class="vida" style="fill:none"/>
+<path d="M110 110 L308 110" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="209" y="102" text-anchor="middle" class="t t-s">① debe 752,40 en 12</text>
+<path d="M310 145 L518 145" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="415" y="137" text-anchor="middle" class="t t-s">② débito 62,70</text>
+<path d="M520 180 L312 180" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="415" y="172" text-anchor="middle" class="t t-s">③ pagado o rechazado</text>
+<path d="M310 215 L112 215" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#sg05-red)"/>
+<text x="210" y="207" text-anchor="middle" class="t t-s">④ mora: suspender</text>
+<text x="20" y="268" text-anchor="start" class="t t-m">Cuando hay endoso, ① se repite con la diferencia prorrateada.</text>
+</svg></div><figcaption><b>Dos piezas, una conversación.</b> El PAS (izquierda) manda a facturación cuánto se debe cada vez que la póliza nace o cambia. Facturación cobra con el banco y devuelve al PAS el resultado. Si el pago no llega, es el PAS quien cambia la póliza.</figcaption></figure></section>
+<section><h2>El configurador: lanzar un producto nuevo sin programar</h2><div class="prose"><p>Hasta hace algunos años, un producto nuevo podía implicar meses de programación. Los <i>core</i> actuales traen un <b>configurador de productos</b> (<i>product configurator</i>): el equipo técnico describe el seguro como una ficha (coberturas, deducibles disponibles, límites, tarifa, reglas de aceptación, documentos) y el sistema la lee y se comporta según ella. Guidewire, Duck Creek, Sapiens y Majesco son ejemplos del mercado que ofrecen herramientas de este tipo.</p><p>La analogía es un formulario que se arma con piezas, como un menú: el producto «hogar» se compone eligiendo coberturas de un catálogo, y cada cobertura trae su precio y sus condiciones. La misma definición sirve a todos los canales, así que la app del banco, el corredor y el centro de contacto cotizan y describen lo mismo.</p><p>El cuidado está en que un parámetro mal puesto afecta miles de pólizas de un golpe. Por eso cada cambio se prueba en un ambiente separado, lo aprueban dos personas y queda con fecha de vigencia: las pólizas emitidas con la versión 3 del producto se siguen rigiendo por la versión 3, aunque hoy se venda la 4.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 280" role="img" aria-label="La ficha del producto hogar, versión 3, reúne coberturas, deducibles y límites, tarifa, reglas de aceptación y documentos. La usan la app del banco, el corredor y el centro de contacto, y las pólizas emitidas con ella siguen rigiéndose por esa versión.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="90" y="18" text-anchor="middle" class="t t-b">Lo que se configura</text>
+<rect x="15" y="30" width="150" height="34" rx="9" class="caja"/>
+<text x="90.0" y="51.5" text-anchor="middle" class="t t-b">Coberturas</text>
+<path d="M167 47 L228 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="15" y="74" width="150" height="34" rx="9" class="caja"/>
+<text x="90.0" y="95.5" text-anchor="middle" class="t t-b">Deducibles y límites</text>
+<path d="M167 91 L228 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="15" y="118" width="150" height="34" rx="9" class="caja"/>
+<text x="90.0" y="139.5" text-anchor="middle" class="t t-b">Tarifa</text>
+<path d="M167 135 L228 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="15" y="162" width="150" height="34" rx="9" class="caja"/>
+<text x="90.0" y="183.5" text-anchor="middle" class="t t-b">Reglas de aceptación</text>
+<path d="M167 179 L228 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="15" y="206" width="150" height="34" rx="9" class="caja"/>
+<text x="90.0" y="227.5" text-anchor="middle" class="t t-b">Documentos</text>
+<path d="M167 223 L228 126" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="232" y="86" width="160" height="80" rx="9" class="c-tra"/>
+<text x="312.0" y="113.5" text-anchor="middle" class="t t-b">Ficha «hogar»</text>
+<text x="312.0" y="130.5" text-anchor="middle" class="t t-s">versión 3</text>
+<text x="312.0" y="147.5" text-anchor="middle" class="t t-s">vigente desde 2028</text>
+<path d="M394 118 L458 39" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="462" y="20" width="143" height="38" rx="9" class="c-apl"/>
+<text x="533.5" y="43.5" text-anchor="middle" class="t t-b">App del banco</text>
+<path d="M394 118 L458 85" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="462" y="66" width="143" height="38" rx="9" class="c-apl"/>
+<text x="533.5" y="89.5" text-anchor="middle" class="t t-b">Corredor</text>
+<path d="M394 118 L458 131" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="462" y="112" width="143" height="38" rx="9" class="c-apl"/>
+<text x="533.5" y="135.5" text-anchor="middle" class="t t-b">Centro de contacto</text>
+<path d="M312 168 L312 212" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#sg05-red)"/>
+<rect x="180" y="214" width="265" height="52" rx="9" class="c-enl"/>
+<text x="312.5" y="236.0" text-anchor="middle" class="t t-b">Pólizas emitidas con la v3</text>
+<text x="312.5" y="253.0" text-anchor="middle" class="t t-s">siguen con la v3 aunque salga la v4</text>
+</svg></div><figcaption><b>Una ficha de producto, muchas pólizas.</b> A la izquierda, lo que define el producto hogar. En el centro, la ficha versionada. A la derecha, los canales que la usan y las pólizas que hereda cada versión.</figcaption></figure><div class="prose"><p>En el laboratorio armas tú un seguro de hogar y ves cómo quedan la cotización y la póliza, sin escribir código. Los valores de partida reproducen la póliza de hogar de Florencia (<code>HO-2028-022187</code>).</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Producto en el configurador: tu seguro de hogar</h3></div><p class="hint">Activa coberturas, mueve las sumas aseguradas y los deducibles y prueba las reglas de aceptación. A la derecha del formulario verás la prima, la decisión y la ficha que el sistema guardaría. Las tasas son ilustrativas.</p><style>
+[id="05-lab-1"] .sg05a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+[id="05-lab-1"] fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;min-width:0}
+[id="05-lab-1"] legend{font:700 .9rem var(--f-display);padding:0 4px}
+[id="05-lab-1"] label.sg05a-c{display:flex;gap:8px;align-items:center;font:500 .9rem var(--f-display);margin:3px 0}
+[id="05-lab-1"] select{font:500 .9rem var(--f-display);max-width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px}
+[id="05-lab-1"] pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0 0}
+</style>
+<div class="sg05a-g">
+<div>
+<fieldset><legend>Sumas aseguradas (dólares)</legend>
+<label class="ctl" for="sg05a-e">Edificio (reconstrucción)<output id="sg05a-e-o"></output><input type="range" id="sg05a-e" min="20000" max="400000" step="5000" value="110000"></label>
+<label class="ctl" for="sg05a-c">Contenido<output id="sg05a-c-o"></output><input type="range" id="sg05a-c" min="0" max="80000" step="1000" value="12000"></label>
+<label class="ctl" for="sg05a-a">Año de construcción<output id="sg05a-a-o"></output><input type="range" id="sg05a-a" min="1950" max="2028" step="1" value="2015"></label>
+</fieldset>
+<fieldset><legend>Coberturas</legend>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-inc" checked> Incendio</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-ter" checked> Terremoto</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-agu" checked> Daños por agua</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-rob"> Robo del contenido</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-rc"> Responsabilidad civil familiar</label>
+<label class="sg05a-c">Deducible terremoto (% de la suma del edificio) <select id="sg05a-dt"><option value="1">1 %</option><option value="2" selected>2 %</option><option value="5">5 %</option></select></label>
+<label class="sg05a-c">Deducible agua <select id="sg05a-da"><option value="0" selected>sin deducible</option><option value="150">150</option><option value="300">300</option></select></label>
+</fieldset>
+<fieldset><legend>Reglas de aceptación</legend>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-r1" checked> Contenido hasta el 30 % del edificio</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-r2" checked> Edificio sobre 300 000: a un suscriptor</label>
+<label class="sg05a-c"><input type="checkbox" id="sg05a-r3" checked> Terremoto en edificio anterior a 1980: a un suscriptor</label>
+</fieldset>
+</div>
+<div>
+<div class="readout texto" id="sg05a-out" aria-live="polite"></div>
+<pre id="sg05a-def" aria-label="Ficha del producto que guardaría el sistema"></pre>
+</div>
+</div></div></section>
+<section><h2>Los procesos nocturnos: renovaciones del día, cuotas vencidas y pólizas que se anulan</h2><div class="prose"><p>El <i>core</i> atiende consultas todo el día, pero hay trabajos que necesitan mirar la cartera entera de una vez: los <b>procesos por lotes</b> (<i>batch</i>). En Seguros Ejemplo corren <b>de 22:00 a 02:00</b>, la <b>ventana</b> (<i>batch window</i>) en la que se renuevan unas <b>1 400 pólizas</b> por día. Si las 520 000 pólizas fueran anuales y vencieran repartidas por igual en 365 días, serían unas 1 425 diarias: el mismo orden.</p><p>Una noche típica sigue un orden fijo, porque cada paso necesita lo que dejó el anterior:</p><ol class="steps"><li><span><b>Aplicar los pagos del día.</b> Lo que el banco confirmó como cobrado se marca como pagado.</span></li><li><span><b>Aplicar endosos con fecha efectiva de hoy.</b></span></li><li><span><b>Renovar</b> las pólizas que vencen: nueva versión, nueva vigencia, nuevo plan de cuotas.</span></li><li><span><b>Generar las cuotas</b> que vencen y enviar los débitos al banco.</span></li><li><span><b>Revisar las vencidas:</b> avisar, suspender la cobertura y, pasado el plazo, <b>anular</b> la póliza.</span></li><li><span><b>Generar documentos y avisos</b> (correo, mensaje, carta).</span></li><li><span><b>Contabilizar</b> y <b>extraer datos</b> para siniestros, reaseguro y reportes.</span></li></ol></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 350" role="img" aria-label="Los siete pasos de la noche en orden: aplicar pagos, endosos, renovaciones, cuotas y débitos, revisión de vencidas, documentos y avisos, y contabilidad y extracción de datos, entre las 22:00 y las 02:00.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="20" y="36" text-anchor="start" class="t t-mono">22:00</text>
+<rect x="90" y="14" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="35.5" text-anchor="middle" class="t t-b">Aplicar los pagos del día</text>
+<path d="M270 49 L270 61" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="84" text-anchor="start" class="t t-mono">22:30</text>
+<rect x="90" y="62" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="83.5" text-anchor="middle" class="t t-b">Endosos con fecha de hoy</text>
+<path d="M270 97 L270 109" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="132" text-anchor="start" class="t t-mono">22:50</text>
+<rect x="90" y="110" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="131.5" text-anchor="middle" class="t t-b">Renovar las que vencen</text>
+<path d="M270 145 L270 157" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="180" text-anchor="start" class="t t-mono">23:40</text>
+<rect x="90" y="158" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="179.5" text-anchor="middle" class="t t-b">Generar cuotas y débitos</text>
+<path d="M270 193 L270 205" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="228" text-anchor="start" class="t t-mono">00:30</text>
+<rect x="90" y="206" width="360" height="34" rx="9" class="c-red"/>
+<text x="270.0" y="227.5" text-anchor="middle" class="t t-b">Vencidas: avisar, suspender, anular</text>
+<path d="M270 241 L270 253" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="276" text-anchor="start" class="t t-mono">01:15</text>
+<rect x="90" y="254" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="275.5" text-anchor="middle" class="t t-b">Documentos y avisos</text>
+<path d="M270 289 L270 301" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<text x="20" y="324" text-anchor="start" class="t t-mono">01:35</text>
+<rect x="90" y="302" width="360" height="34" rx="9" class="c-tra"/>
+<text x="270.0" y="323.5" text-anchor="middle" class="t t-b">Contabilidad y extracción de datos</text>
+<text x="470" y="36" text-anchor="start" class="t t-b">Ventana:</text>
+<text x="470" y="54" text-anchor="start" class="t">22:00 – 02:00</text>
+<text x="470" y="88" text-anchor="start" class="t t-b">≈ 1 400 pólizas</text>
+<text x="470" y="106" text-anchor="start" class="t t-m">renovadas</text>
+<text x="470" y="250" text-anchor="start" class="t t-m">primero los pagos,</text>
+<text x="470" y="267" text-anchor="start" class="t t-m">después se anula</text>
+</svg></div><figcaption><b>La noche del <i>core</i>.</b> Los pasos corren de arriba abajo entre las 22:00 y las 02:00 (las horas intermedias son ilustrativas). La flecha indica dependencia: no se anula antes de aplicar los pagos, ni se manda un aviso de renovación antes de haber renovado.</figcaption></figure><div class="prose"><p>El orden importa más de lo que parece. Si el paso que anula corriera antes que el que aplica los pagos, un cliente que pagó esa tarde podría amanecer sin seguro. Y cada paso guarda <b>puntos de control</b> (<i>checkpoints</i>, marcas de hasta dónde llegó), para reanudar tras una falla sin cobrar dos veces. En Seguros Ejemplo las cuotas vencen el día 15 de cada mes. Si una no se paga, hay 15 días de gracia; desde el día 16 se suspende la cobertura y a los 60 días se anula la póliza: con la cuota del 15 de abril, la suspensión cae el 1 de mayo y la anulación el 14 de junio. Son parámetros del producto y dependen de la ley de cada país.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La noche del core: avanza un día</h3></div><p class="hint">Corre la noche, de una en una o de siete en siete, y mira qué pólizas se renuevan, qué cuotas vencen, cuáles se suspenden y cuáles se anulan. Marca la casilla para cambiar el orden de los pasos y compara quién resulta afectado.</p><style>
+[id="05-lab-2"] .sg05b-l{display:grid;gap:4px;margin-top:8px}
+[id="05-lab-2"] .sg05b-p{display:grid;grid-template-columns:1fr auto;gap:2px 8px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:500 .86rem var(--f-display);background:var(--card)}
+[id="05-lab-2"] .sg05b-p small{grid-column:1/-1;color:var(--muted)}
+[id="05-lab-2"] .sg05b-p.susp{background:var(--warm-soft);border-color:var(--warm)}
+[id="05-lab-2"] .sg05b-p.anul{opacity:.6;text-decoration:line-through}
+[id="05-lab-2"] .sg05b-p.nuevo{background:var(--good-soft)}
+[id="05-lab-2"] ol{margin:6px 0 0;padding-left:1.2em;font:500 .86rem var(--f-display)}
+[id="05-lab-2"] label.sg05b-c{display:flex;gap:8px;align-items:center;font:500 .9rem var(--f-display)}
+</style>
+<label class="sg05b-c"><input type="checkbox" id="sg05b-mal"> Anular <b>antes</b> de aplicar los pagos del día</label>
+<div class="btns"><button type="button" class="primary" id="sg05b-n">Correr la noche</button><button type="button" id="sg05b-7">Correr 7 noches</button><button type="button" id="sg05b-r">Volver al inicio</button></div>
+<div class="readout texto" id="sg05b-out" aria-live="polite"></div>
+<ol id="sg05b-log"></ol>
+<div class="sg05b-l" id="sg05b-l"></div>
+<p class="hint">Cartera de juguete de ocho pólizas. Las cuotas vencen el 15; hay 15 días de gracia, desde el día 16 se suspende la cobertura y a los 60 se anula la póliza. Pasada la medianoche empieza el día siguiente.</p></div><div class="prose"><p>Aquella noche del 14 de enero, el proceso llega a <code>AU-2028-104733</code>: crea la versión 3 con 889,38 de prima neta, arma el nuevo plan de cuotas (978,32 con impuesto, unas 81,53 al mes) y deja la póliza cubierta desde las 00:00 del 15 de enero.</p></div></section>
+<section><h2>Cómo se conecta con los canales, con siniestros, con reaseguro y con contabilidad</h2><div class="prose"><p>El <i>core</i> casi nunca trabaja solo. Sus vecinos principales en Seguros Ejemplo son:</p><ul><li><b>Canales</b> (web, app, corredores, el banco, ComparaFácil): le piden cotizaciones y emisiones por <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones: una puerta para que un programa pida cosas a otro).</li><li><b>Siniestros:</b> consulta la versión de la póliza vigente en la fecha del hecho, con sus coberturas y deducibles (<a href="07-siniestros.html">capítulo 7</a>).</li><li><b>Reaseguro:</b> recibe las pólizas que entran en los contratos, como un incendio grande que se cede en parte a Reaseguros Ejemplo (<a href="10-reaseguro.html">capítulo 10</a>).</li><li><b>Contabilidad:</b> recibe cada emisión, cobro y cancelación como asientos, y el <b>subledger</b> (libro auxiliar) de <b>IFRS 17</b> (<i>International Financial Reporting Standard 17</i>, en español NIIF 17: la norma de la contabilidad de seguros) agrupa los contratos a partir de esos datos (<a href="12-solvencia-e-ifrs-17.html">capítulo 12</a>).</li><li><b>Datos:</b> el almacén de datos toma una fotografía diaria de la cartera (<a href="14-datos-y-analitica.html">capítulo 14</a>).</li></ul></div><figure class="fig fig-arquitectura" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 295" role="img" aria-label="El core (PAS y facturación) en el centro, con consultas en línea desde los canales y siniestros, y envíos en lote hacia reaseguro, contabilidad con el subledger IFRS 17 y el almacén de datos.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="230" y="110" width="160" height="70" rx="9" class="c-red"/>
+<text x="310.0" y="141.0" text-anchor="middle" class="t t-b">Core</text>
+<text x="310.0" y="158.0" text-anchor="middle" class="t t-s">PAS y facturación</text>
+<rect x="20" y="20" width="180" height="48" rx="9" class="c-apl"/>
+<text x="110.0" y="40.0" text-anchor="middle" class="t t-b">Canales</text>
+<text x="110.0" y="57.0" text-anchor="middle" class="t t-s">web, app, corredor, banco</text>
+<rect x="420" y="20" width="180" height="48" rx="9" class="c-apl"/>
+<text x="510.0" y="40.0" text-anchor="middle" class="t t-b">Siniestros</text>
+<text x="510.0" y="57.0" text-anchor="middle" class="t t-s">¿había cobertura?</text>
+<rect x="420" y="215" width="180" height="48" rx="9" class="c-enl"/>
+<text x="510.0" y="235.0" text-anchor="middle" class="t t-b">Reaseguro</text>
+<text x="510.0" y="252.0" text-anchor="middle" class="t t-s">cesiones</text>
+<rect x="20" y="215" width="180" height="48" rx="9" class="c-enl"/>
+<text x="110.0" y="235.0" text-anchor="middle" class="t t-b">Contabilidad</text>
+<text x="110.0" y="252.0" text-anchor="middle" class="t t-s">subledger IFRS 17</text>
+<rect x="230" y="240" width="160" height="48" rx="9" class="c-enl"/>
+<text x="310.0" y="260.0" text-anchor="middle" class="t t-b">Almacén de datos</text>
+<text x="310.0" y="277.0" text-anchor="middle" class="t t-s">foto diaria</text>
+<path d="M190 68 L232 108" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<path d="M430 68 L388 108" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<path d="M388 176 L450 213" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#sg05-muted)"/>
+<path d="M232 176 L170 213" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#sg05-muted)"/>
+<path d="M310 182 L310 238" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#sg05-muted)"/>
+<text x="310" y="30" text-anchor="middle" class="t t-s">línea continua: en línea</text>
+<text x="310" y="48" text-anchor="middle" class="t t-s">punteada: en lote</text>
+</svg></div><figcaption><b>El <i>core</i> y sus vecinos.</b> Las flechas continuas son consultas en línea (respuesta en el momento); las punteadas, archivos o mensajes en lote que viajan cada noche.</figcaption></figure><div class="prose"><p>Para entenderse con el exterior (corredores, reaseguradores, otras aseguradoras) la industria tiene estándares de <b>ACORD</b> (<i>Association for Cooperative Operations Research and Development</i>, organización que publica estándares de datos y formularios de seguros). Ofrece formatos en XML y JSON para seguros de daños, de vida y de reaseguro; el detalle de sus documentos exige ser miembro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira qué estándar ACORD corresponde a cada conexión</h3></div><p>Abre la página pública de <a href="https://www.acord.org/standards-architecture/acord-data-standards" target="_blank" rel="noopener">ACORD Data Standards</a>. No hace falta registrarse para leerla.</p><ol class="steps"><li><span>Lee los nombres de las familias de estándares.</span></li><li><span>Decide cuál usarías para: un corredor que envía una póliza de auto, una aseguradora de vida que intercambia datos, y el envío de cuentas a un reasegurador.</span></li><li><span>Busca la familia pensada para APIs y microservicios.</span></li></ol><p><b>Qué observar:</b> hay familias distintas por ramo (daños, vida, reaseguro) y una más reciente orientada a APIs. Un <i>core</i> que habla con diez socios suele tener un traductor entre su modelo interno y estos estándares, para no cambiar su base de datos cada vez que aparece un socio.</p></div></section>
+<section><h2>Sistemas heredados, migraciones de cartera y la modernización del <i>core</i></h2><div class="prose"><p>Un sistema <b>heredado</b> (<i>legacy</i>) es el que sigue funcionando y sosteniendo el negocio, aunque cueste cambiarlo y quede poca gente que lo entienda. El <i>core</i> de Seguros Ejemplo se compró en 2012 y la cartera se <b>migró</b> en 2013: hoy lleva más de quince años acumulando productos, parches e integraciones.</p><p><b>Migrar</b> es mover los contratos vivos de un sistema a otro. No es copiar tablas: hay que traducir cada póliza al modelo nuevo, con su historia, sus cuotas pendientes y sus reglas. Las pólizas antiguas suelen traer campos vacíos, códigos que ya nadie explica y productos que se dejaron de vender pero que todavía tienen clientes. Por eso toda migración termina con una <b>conciliación</b> (<i>reconciliation</i>): el número de pólizas, la suma de primas, las sumas aseguradas y lo pendiente de cobro tienen que coincidir entre el sistema viejo y el nuevo.</p><p>Para modernizar hay tres caminos conocidos:</p><ul><li><b>Reemplazo total</b> (<i>big bang</i>): un fin de semana se apaga el viejo. Rápido en teoría, muy riesgoso.</li><li><b>Por cartera o ramo:</b> primero hogar, después autos, con dos sistemas conviviendo un tiempo.</li><li><b>La higuera estranguladora</b> (<i>strangler fig</i>): lo nuevo crece alrededor del viejo y las peticiones se desvían función por función.</li></ul><p>En el banco del curso hermano, el <a href="https://aaramirez.github.io/banca/06-core-bancario.html" target="_blank" rel="noopener">capítulo del <i>core</i> bancario</a> muestra el mismo problema con las cuentas. En seguros la dificultad añadida es que una póliza de vida puede durar décadas: a veces no se migra nada y el sistema viejo se queda administrando su <b>cartera cerrada</b> (<i>closed book</i>), la que ya no vende pólizas pero todavía promete pagos.</p></div><figure class="fig fig-arquitectura" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 620 240" role="img" aria-label="Una capa de enrutamiento recibe las peticiones de los canales y manda, como ejemplo, el hogar ya migrado al core nuevo y autos, vida y salud al core comprado en 2012; la ruta se puede revertir.">
+<defs><marker id="sg05-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="sg05-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="20" y="95" width="150" height="56" rx="9" class="c-apl"/>
+<text x="95.0" y="119.0" text-anchor="middle" class="t t-b">Canales</text>
+<text x="95.0" y="136.0" text-anchor="middle" class="t t-s">web, app, banco</text>
+<path d="M172 123 L228 123" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="232" y="95" width="150" height="56" rx="9" class="c-tra"/>
+<text x="307.0" y="119.0" text-anchor="middle" class="t t-b">Enrutador</text>
+<text x="307.0" y="136.0" text-anchor="middle" class="t t-s">decide el destino</text>
+<path d="M384 110 L440 62" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#sg05-red)"/>
+<path d="M384 138 L440 188" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#sg05-muted)"/>
+<rect x="444" y="20" width="160" height="76" rx="9" class="c-enl"/>
+<text x="524.0" y="44.0" text-anchor="middle" class="t t-b">Core nuevo</text>
+<text x="524.0" y="63.0" text-anchor="middle" class="t t-s">Ejemplo: hogar</text>
+<text x="524.0" y="80.0" text-anchor="middle" class="t t-s">ya migrado</text>
+<rect x="444" y="162" width="160" height="60" rx="9" class="caja"/>
+<text x="524.0" y="188.0" text-anchor="middle" class="t t-b">Core 2012</text>
+<text x="524.0" y="205.0" text-anchor="middle" class="t t-s">autos, vida, salud</text>
+<text x="20" y="200" text-anchor="start" class="t t-m">Se desvía ramo por ramo;</text>
+<text x="20" y="218" text-anchor="start" class="t t-m">si algo falla, la ruta vuelve.</text>
+</svg></div><figcaption><b>Modernizar por partes.</b> Una capa de enrutamiento recibe las peticiones de los canales y las manda al <i>core</i> viejo o al nuevo según el ramo y la función. Cada paso se puede revertir cambiando la ruta. El dibujo supone, como ejemplo, que hogar ya se migró.</figcaption></figure><div class="prose"><p>El <i>core</i> a fondo (el modelo de datos de la póliza, el motor de productos, los lotes y las migraciones con detalle) está en el curso <a href="https://aaramirez.github.io/core-de-seguros/temario.html" target="_blank" rel="noopener">Core de seguros</a>; aquí te llevas qué hace, por qué es la fuente de verdad y qué pasa cada noche.</p></div><div class="ml"><b>En la práctica</b><p>Cuando alguien pregunte «¿estaba asegurado?», pregunta primero <b>qué fecha</b> importa y si hay un endoso registrado después del hecho. Y si vas a construir algo que usa datos de pólizas, consúltalos al <i>core</i> (o a una copia que se actualiza desde él) en vez de guardar tu propia versión.</p></div><div class="caso"><b>Un caso real</b><p>Una aseguradora mediana de la región tardó varios meses más de lo previsto en migrar su cartera de hogar porque miles de pólizas antiguas no tenían registrado el año de construcción, un dato que el producto nuevo exigía. La solución fue definir una regla explícita para esas pólizas, marcarlas como «dato pendiente» y completarlo en la siguiente renovación, en lugar de inventar un valor.</p></div><div class="prose"><p><b>Lo que te llevas:</b> el <i>core</i> es la fuente de verdad de la póliza: los canales la piden, siniestros la consulta y contabilidad la registra.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el <i>core</i> guarda versiones en vez de sobrescribir la póliza?</summary><p>Porque hay que saber qué decía el día de cualquier hecho, aunque la póliza haya cambiado después.</p></details><details><summary>¿Qué diferencia hay entre el PAS y la facturación?</summary><p>El PAS decide cuánto se debe y qué cubre la póliza; facturación cobra, reparte en cuotas y avisa lo que falta.</p></details><details><summary>¿Por qué los pagos se aplican antes de anular?</summary><p>Si no, una póliza pagada ese mismo día podría anularse por error.</p></details><details><summary>Florencia paga 684,00 de prima neta. ¿Cuánto es la cuota mensual con impuesto del 10 %?</summary><p>684 × 1,10 = 752,40, y dividido en 12 son 62,70.</p></details><details><summary>¿Qué se compara al terminar una migración?</summary><p>El número de pólizas, la suma de primas, las sumas aseguradas y lo pendiente de cobro entre el sistema viejo y el nuevo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una base de datos y qué significa que una operación sea «atómica»?<small>Pista: busca «propiedades ACID».</small></li><li>¿Qué es el formato XML y en qué se diferencia del JSON?<small>Pista: busca «XML vs JSON».</small></li><li>¿Qué es un «ambiente de pruebas» y por qué se separa del de producción?<small>Pista: busca «ambientes de despliegue de software».</small></li><li>¿Qué es el plazo de gracia en un seguro según la ley de tu país?<small>Pista: busca la ley de contrato de seguro de tu país.</small></li><li>¿Por qué un año bisiesto tiene 366 días y cómo afecta un cálculo por día?<small>Pista: busca «año bisiesto prorrata».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.acord.org/standards-architecture/acord-data-standards" target="_blank" rel="noopener">ACORD: estándares de datos para seguros (inglés) <small>referencia</small></a><a class="vid" href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noopener">Martin Fowler: la higuera estranguladora (inglés) <small>lectura</small></a><a class="vid" href="https://openidl.org/" target="_blank" rel="noopener">openIDL: datos compartidos entre aseguradoras (inglés) <small>proyecto</small></a><a class="vid" href="https://docs.python.org/es/3/library/json.html" target="_blank" rel="noopener">Documentación de Python: el módulo json <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const m=n=>n.toLocaleString('es');
+  function draw(){
+    const E=+$('#sg05a-e').value,C=+$('#sg05a-c').value,A=+$('#sg05a-a').value,S=E+C;
+    const dt=$('#sg05a-dt').value,da=$('#sg05a-da').value;
+    const cov=[];
+    if($('#sg05a-inc').checked)cov.push(['Incendio',S*0.0007,'suma '+m(S)]);
+    if($('#sg05a-ter').checked)cov.push(['Terremoto',S*0.00075*({1:1.25,2:1,5:0.75})[dt],'deducible '+dt+' % del edificio = '+m(Math.round(E*dt/100))]);
+    if($('#sg05a-agu').checked)cov.push(['Daños por agua',21.1*({0:1,150:0.85,300:0.75})[da],da==='0'?'sin deducible':'deducible '+da]);
+    if($('#sg05a-rob').checked)cov.push(['Robo del contenido',C*0.0045,'suma '+m(C)]);
+    if($('#sg05a-rc').checked)cov.push(['Responsabilidad civil familiar',18,'límite 50 000']);
+    const prima=cov.reduce((a,x)=>a+Math.round(x[1]*100)/100,0);
+    const no=[],rev=[];
+    if(!cov.length)no.push('no hay ninguna cobertura: no hay nada que asegurar');
+    if($('#sg05a-r1').checked&&C>E*0.3)no.push('el contenido ('+m(C)+') pasa del 30 % del edificio');
+    if($('#sg05a-r2').checked&&E>300000)rev.push('el edificio vale más de 300 000');
+    if($('#sg05a-r3').checked&&$('#sg05a-ter').checked&&A<1980)rev.push('terremoto en un edificio de '+A);
+    let dec=no.length?'<span class="warn">No se puede emitir: '+no.join('; ')+'.</span>':rev.length?'<span class="warn">Pasa a un suscriptor: '+rev.join('; ')+'.</span>':'<span class="ok">Se emite sola.</span>';
+    $('#sg05a-out').innerHTML='<span class="big">Prima neta: '+f(prima)+' al año · '+f(prima/12)+' al mes</span>'+dec+
+      '<span><b>Póliza'+(no.length?' (no se crea)':rev.length?' (pendiente de revisión)':'')+':</b></span>'+
+      cov.map(x=>'<span>'+x[0]+': '+f(Math.round(x[1]*100)/100)+' ('+x[2]+')</span>').join('')+
+      '<span>Beneficiario preferente: el banco de la hipoteca, si lo hay. El impuesto va aparte.</span>';
+    const def={producto:'hogar',version:3,vigencia_desde:'2028-01-01',coberturas:cov.map(x=>x[0]),
+      deducibles:{terremoto_pct:+dt,agua:+da},
+      reglas:[$('#sg05a-r1').checked&&'contenido <= 30 % del edificio',$('#sg05a-r2').checked&&'edificio > 300000 -> suscriptor',$('#sg05a-r3').checked&&'terremoto y anio < 1980 -> suscriptor'].filter(Boolean)};
+    $('#sg05a-def').textContent='Ficha del producto (lo que configuraste):\n'+JSON.stringify(def,null,1);
+  }
+  bindOut('#sg05a-e',v=>m(+v));bindOut('#sg05a-c',v=>m(+v));bindOut('#sg05a-a',v=>String(v));
+  ['e','c','a'].forEach(k=>$('#sg05a-'+k).addEventListener('input',draw));
+  ['inc','ter','agu','rob','rc','dt','da','r1','r2','r3'].forEach(k=>$('#sg05a-'+k).addEventListener('change',draw));
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const fecha=d=>{const x=new Date(Date.UTC(2029,0,d));return x.getUTCDate()+' '+MES[x.getUTCMonth()]+' '+x.getUTCFullYear();};
+  let dia,pol,log;
+  /* vence: día (contado desde enero de 2029) en que empieza la nueva vigencia; imp: fecha de la cuota sin pagar (las cuotas vencen el 15);
+     pago: día en que paga; falla: día en que el banco rechaza el débito. 15 nov 2028 = -46; 15 dic 2028 = -16. */
+  const BASE=()=>[
+    {id:'AU-2028-104733',n:'Florencia Achával, auto',vence:15,imp:null,pago:null,falla:null,est:'vigente',ver:2},
+    {id:'B-02',n:'Póliza de hogar B-02',vence:15,imp:null,pago:null,falla:null,est:'vigente',ver:1},
+    {id:'B-03',n:'Póliza de auto B-03',vence:40,imp:-16,pago:20,falla:null,est:'suspendida',ver:1},
+    {id:'B-04',n:'Póliza de auto B-04',vence:52,imp:-46,pago:14,falla:null,est:'suspendida',ver:1},
+    {id:'B-05',n:'Póliza de hogar B-05',vence:60,imp:-46,pago:null,falla:null,est:'suspendida',ver:2},
+    {id:'B-06',n:'Póliza de vida B-06',vence:80,imp:null,pago:null,falla:15,est:'vigente',ver:1},
+    {id:'B-07',n:'Póliza de auto B-07',vence:16,imp:null,pago:null,falla:null,est:'vigente',ver:3},
+    {id:'B-08',n:'Póliza de hogar B-08',vence:90,imp:null,pago:31,falla:15,est:'vigente',ver:1}
+  ];
+  function reset(){dia=13;pol=BASE();log=['Todavía no has corrido ninguna noche. La primera es la del 14 al 15 de enero de 2029; el B-04 pagó esa misma tarde.'];draw();}
+  function pagos(av){pol.forEach(p=>{if(p.est!=='anulada'&&p.pago===dia){p.imp=null;const s=p.est==='suspendida';p.est='vigente';av.push('Pago aplicado a '+p.id+(s?': se rehabilita la cobertura':''));}});}
+  function renovar(av){pol.forEach(p=>{if(p.est!=='anulada'&&p.vence===dia+1){p.ver++;p.vence+=365;p.nuevo=true;av.push('Renovada '+p.id+' (versión '+p.ver+'): documentos de la nueva vigencia'+(p.id==='AU-2028-104733'?', 889,38 de prima neta, cuota 81,53':''));}});}
+  function cuotas(av){pol.forEach(p=>{if(p.est!=='anulada'&&p.falla===dia){p.imp=dia;av.push('El banco rechaza el débito de la cuota del 15 de '+p.id+': recordatorio');}});}
+  function vencidas(av){pol.forEach(p=>{if(p.est==='anulada'||p.imp===null)return;const d=dia-p.imp;
+    if(d>=60){p.est='anulada';av.push('Anulada '+p.id+' a los '+d+' días sin pago: carta de anulación');}
+    else if(d>=16&&p.est!=='suspendida'){p.est='suspendida';av.push('Suspendida '+p.id+' (día '+d+'): aviso de cobertura suspendida');}});}
+  function noche(){
+    dia++;pol.forEach(p=>p.nuevo=false);
+    const mal=$('#sg05b-mal').checked,av=[],antes=pol[3].est;
+    if(mal){vencidas(av);pagos(av);}else{pagos(av);vencidas(av);}
+    renovar(av);cuotas(av);
+    if(mal&&dia===14&&antes!=='anulada'&&pol[3].est==='anulada')av.push('B-04 había pagado hoy, pero ya estaba anulada: habrá que rehabilitarla a mano y dar explicaciones');
+    return av.map(x=>fecha(dia)+': '+x);
+  }
+  function correr(n){
+    const ini=dia+1;let av=[];for(let k=0;k<n;k++)av=av.concat(noche());
+    const t=n===1?'22:00 a 02:00, noche del '+fecha(dia)+' al '+fecha(dia+1):n+' noches, del '+fecha(ini)+' al '+fecha(dia+1);
+    log=[t+($('#sg05b-mal').checked?' (orden cambiado)':'')].concat(av.length?av:['Nada que hacer en esta cartera']);
+    draw();
+  }
+  function draw(){
+    const c=e=>pol.filter(p=>p.est===e).length;
+    $('#sg05b-out').innerHTML='<span class="big">'+(dia===13?'Antes de la primera noche':'Después de la noche del '+fecha(dia))+' · '+'vigentes: '+c('vigente')+', suspendidas: '+c('suspendida')+', anuladas: '+c('anulada')+'</span>';
+    $('#sg05b-log').innerHTML=log.map(x=>'<li>'+x+'</li>').join('');
+    $('#sg05b-l').innerHTML=pol.map(p=>'<div class="sg05b-p'+(p.est==='suspendida'?' susp':p.est==='anulada'?' anul':p.nuevo?' nuevo':'')+'"><span>'+p.id+' · '+p.n+'</span><span>'+p.est+'</span><small>versión '+p.ver+' · vence el '+fecha(p.vence)+(p.imp!==null&&dia>=p.imp?' · cuota del '+fecha(p.imp)+' sin pagar ('+(dia-p.imp)+(dia-p.imp===1?' día)':' días)'):' · al día')+'</small></div>').join('');
+  }
+  $('#sg05b-n').addEventListener('click',()=>correr(1));
+  $('#sg05b-7').addEventListener('click',()=>correr(7));
+  $('#sg05b-r').addEventListener('click',reset);
+  $('#sg05b-mal').addEventListener('change',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

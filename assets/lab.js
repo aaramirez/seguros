@@ -19,7 +19,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rerenderAll);
 
 function niceStep(range){const raw=range/8;const m=Math.pow(10,Math.floor(Math.log10(raw)));const n=raw/m;return (n<1.5?1:n<3?2:n<7?5:10)*m;}
 function frame(ctx,w,h,v){
-  const p={l:34,r:10,t:10,b:22};const pw=w-p.l-p.r,ph=h-p.t-p.b;
+  const p={l:34,r:10,t:10,b:22};
+  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π, potencias de 10…); sin ella, short
+  const et=v.etiqueta||short;
+  ctx.font='11px '+tok('--f-mono');
+  // Si una marca vertical no cabe (10⁻¹², 0,00001), el margen izquierdo crece lo justo, hasta un cuarto del ancho
+  if(!v.equal&&ctx.measureText){const s=v.sy||niceStep(v.y1-v.y0);let m=0;for(let y=Math.ceil(v.y0/s)*s;y<=v.y1+1e-9;y+=s)m=Math.max(m,(ctx.measureText(et(y))||{}).width||0);p.l=Math.max(p.l,Math.min(Math.ceil(m)+7,Math.round(w/4)));}
+  const pw=w-p.l-p.r,ph=h-p.t-p.b;
   let x0=v.x0,x1=v.x1,y0=v.y0,y1=v.y1;
   if(v.equal){const s=(x1-x0)/pw;const half=ph*s/2;const cy=v.cy||0;y0=cy-half;y1=cy+half;}
   const X=x=>p.l+(x-x0)/(x1-x0)*pw,Y=y=>p.t+(y1-y)/(y1-y0)*ph;
@@ -32,9 +38,7 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
-  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
-  const et=v.etiqueta||short;
-  ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
+  ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
   for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
@@ -72,7 +76,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "aseg-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["que-es-el-seguro", "01-que-es-el-seguro.html", "01", "Qué es el seguro", 1, 1], ["ramos-y-productos", "02-ramos-y-productos.html", "02", "Ramos y productos", 1, 1], ["la-aseguradora-por-dentro", "03-la-aseguradora-por-dentro.html", "03", "La aseguradora por dentro", 1, 1], ["el-ciclo-de-la-poliza", "04-el-ciclo-de-la-poliza.html", "04", "El ciclo de la póliza", 1, 2], ["el-core-de-seguros", "05-el-core-de-seguros.html", "05", "El core de seguros", 1, 2], ["tarificacion-y-suscripcion", "06-tarificacion-y-suscripcion.html", "06", "Tarificación y suscripción", 1, 2], ["siniestros", "07-siniestros.html", "07", "Siniestros", 1, 2], ["canales-y-distribucion", "08-canales-y-distribucion.html", "08", "Canales y distribución", 1, 3], ["servicio-al-asegurado", "09-servicio-al-asegurado.html", "09", "Servicio al asegurado", 1, 3], ["reaseguro", "10-reaseguro.html", "10", "Reaseguro", 1, 4], ["reservas-e-inversiones", "11-reservas-e-inversiones.html", "11", "Reservas e inversiones", 1, 4], ["solvencia-e-ifrs-17", "12-solvencia-e-ifrs-17.html", "12", "Solvencia e IFRS 17", 1, 4], ["regulacion-y-cumplimiento", "13-regulacion-y-cumplimiento.html", "13", "Regulación y cumplimiento", 1, 4], ["datos-y-analitica", "14-datos-y-analitica.html", "14", "Datos y analítica", 1, 5], ["fraude-en-seguros", "15-fraude-en-seguros.html", "15", "Fraude en seguros", 1, 5], ["insurtech", "16-insurtech.html", "16", "Insurtech", 1, 5]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["que-es-el-seguro", "01-que-es-el-seguro.html", "01", "Qué es el seguro", 0, 1], ["ramos-y-productos", "02-ramos-y-productos.html", "02", "Ramos y productos", 0, 1], ["la-aseguradora-por-dentro", "03-la-aseguradora-por-dentro.html", "03", "La aseguradora por dentro", 0, 1], ["el-ciclo-de-la-poliza", "04-el-ciclo-de-la-poliza.html", "04", "El ciclo de la póliza", 0, 2], ["el-core-de-seguros", "05-el-core-de-seguros.html", "05", "El core de seguros", 0, 2], ["tarificacion-y-suscripcion", "06-tarificacion-y-suscripcion.html", "06", "Tarificación y suscripción", 0, 2], ["siniestros", "07-siniestros.html", "07", "Siniestros", 0, 2], ["canales-y-distribucion", "08-canales-y-distribucion.html", "08", "Canales y distribución", 0, 3], ["servicio-al-asegurado", "09-servicio-al-asegurado.html", "09", "Servicio al asegurado", 0, 3], ["reaseguro", "10-reaseguro.html", "10", "Reaseguro", 0, 4], ["reservas-e-inversiones", "11-reservas-e-inversiones.html", "11", "Reservas e inversiones", 0, 4], ["solvencia-e-ifrs-17", "12-solvencia-e-ifrs-17.html", "12", "Solvencia e IFRS 17", 0, 4], ["regulacion-y-cumplimiento", "13-regulacion-y-cumplimiento.html", "13", "Regulación y cumplimiento", 0, 4], ["datos-y-analitica", "14-datos-y-analitica.html", "14", "Datos y analítica", 0, 5], ["fraude-en-seguros", "15-fraude-en-seguros.html", "15", "Fraude en seguros", 0, 5], ["insurtech", "16-insurtech.html", "16", "Insurtech", 0, 5]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · El negocio del seguro"], [2, "Parte 2 · La póliza y el siniestro"], [3, "Parte 3 · Llegar al cliente"], [4, "Parte 4 · El dinero, el riesgo y las reglas"], [5, "Parte 5 · Datos, fraude e innovación"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -144,6 +148,36 @@ function sync(){
   sync();
 })();
 
+/* Figuras: si la letra más pequeña queda por debajo de 11 px, un botón la abre a pantalla completa con letra legible */
+(function(){
+  const LEGIBLE=11,COMODA=14;let visor=null,hoja,copia,vb,ancho;
+  const letra=svg=>{const v=svg.viewBox.baseVal.width;if(!v)return null;
+    let m=Infinity;svg.querySelectorAll('text').forEach(t=>{if(t.textContent.trim())m=Math.min(m,parseFloat(getComputedStyle(t).fontSize));});
+    return m<Infinity?{v,m}:null;};
+  const medir=()=>document.querySelectorAll('main .fig>.lienzo>svg').forEach(svg=>{
+    const w=svg.getBoundingClientRect().width,l=letra(svg);if(!w||!l)return;
+    const f=svg.closest('.fig');let b=f.querySelector('.ampliar');
+    if(!b){if(l.m*w/l.v>=LEGIBLE)return;b=document.createElement('button');b.type='button';b.className='ampliar';b.textContent='Ampliar la figura';
+      f.querySelector('.lienzo').after(b);b.addEventListener('click',()=>abrir(svg));}
+    b.hidden=l.m*w/l.v>=LEGIBLE;});
+  const poner=w=>{const cx=(hoja.scrollLeft+hoja.clientWidth/2)/hoja.scrollWidth,cy=(hoja.scrollTop+hoja.clientHeight/2)/hoja.scrollHeight;
+    ancho=Math.max(200,Math.min(w,vb*4));copia.style.width=ancho+'px';
+    hoja.scrollLeft=cx*hoja.scrollWidth-hoja.clientWidth/2;hoja.scrollTop=cy*hoja.scrollHeight-hoja.clientHeight/2;};
+  const crear=()=>{visor=document.createElement('dialog');visor.className='visor';visor.setAttribute('aria-label','Figura ampliada');
+    visor.innerHTML='<div class="barra"><button type="button" aria-label="Alejar">−</button><button type="button" aria-label="Acercar">+</button><button type="button">Ver entera</button><button type="button" class="cerrar">Cerrar</button></div><div class="fig" tabindex="0" role="group" aria-label="Desliza para recorrer la figura"></div>';
+    const [menos,mas,toda,cerrar]=visor.querySelectorAll('button');hoja=visor.querySelector('.fig');
+    menos.onclick=()=>poner(ancho/1.3);mas.onclick=()=>poner(ancho*1.3);
+    toda.onclick=()=>{const v=copia.viewBox.baseVal;poner(Math.min(hoja.clientWidth-24,(hoja.clientHeight-24)*v.width/v.height));};
+    cerrar.onclick=()=>visor.close();visor.addEventListener('close',()=>{hoja.textContent='';document.documentElement.style.overflow='';});
+    document.body.appendChild(visor);};
+  const abrir=svg=>{if(!visor)crear();const l=letra(svg);vb=l.v;copia=svg.cloneNode(true);hoja.replaceChildren(copia);
+    visor.showModal();document.documentElement.style.overflow='hidden';
+    poner(Math.max(hoja.clientWidth-24,vb*COMODA/l.m));hoja.scrollLeft=0;hoja.scrollTop=0;};
+  if(!window.HTMLDialogElement)return;
+  const iniciar=()=>{medir();let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(medir,150);});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+
 /* Fórmulas: KaTeX dibuja cada .math (en línea) y .math-display (en bloque). Sin KaTeX queda el TeX legible.
    Un laboratorio que escribe fórmulas nuevas llama a Lab.renderMath(su_contenedor). */
 function renderMath(raiz){
@@ -159,10 +193,44 @@ function renderMath(raiz){
       destino=document.createElement('span');destino.className='formula';
       const n=document.createElement('span');n.className='eq-num';n.textContent='('+m[1]+')';
       el.append(destino,n);}
-    try{katex.render(m?tex.slice(0,m.index):tex,destino,{displayMode:display,throwOnError:false,output:'htmlAndMathml'});}
-    catch(err){destino.textContent=tex;}
+    const cuerpo=m?tex.slice(0,m.index):tex;
+    try{pintar(destino,cuerpo,display);}
+    catch(err){destino.textContent=tex;return;}
+    if(display){destino._tex=cuerpo;if(ajuste)ajuste.observe(destino);}
   });
 }
+const pintar=(el,tex,display)=>katex.render(tex,el,{displayMode:display,throwOnError:false,output:'htmlAndMathml'});
+/* Fórmula en bloque que no cabe (celular): 1) letra hasta un 15 % menor; 2) se parte en los \quad del primer nivel y,
+   si hace falta, después de un signo de relación u operación; 3) letra hasta un 30 % menor. Una matriz que aún no quepa se desliza. */
+const partes=tex=>{let n=0,izq=0,sal='';const R=/\\begin\b|\\end\b|\\left\b|\\right\b|\\q?quad\b|\\[^a-zA-Z]|\\[a-zA-Z]+|[{}]|[^\\{}]+/g;
+  for(const [s] of tex.matchAll(R)){
+    if(s==='{'||s==='\\begin')n++;else if(s==='}'||s==='\\end')n--;else if(s==='\\left')izq++;else if(s==='\\right')izq--;
+    sal+=(s==='\\quad'||s==='\\qquad')&&!n&&!izq?'\\\\ ':s==='\\ '&&!n&&!izq?'\\ \\allowbreak ':s;}
+  return sal.replace(/(\\\\\s*){2,}/g,'\\\\ ').replace(/^\s*\\\\\s*|\s*\\\\\s*$/g,'');};
+/* Un bloque alineado (aligned) completo pasa a líneas sueltas: cada fila, y cada par de columnas, en su línea */
+const filas=tex=>{const m=tex.match(/^\s*\\begin\{(aligned|gathered|split)\}([\s\S]*)\\end\{\1\}\s*([.,;]?)\s*$/);if(!m||/\\(begin|end)\{\1\}/.test(m[2]))return null;
+  let n=0,col=0,sal='';
+  for(const [s] of m[2].matchAll(/\\begin\b|\\end\b|\\\\(?:\[[^\]]*\])?|\\[^a-zA-Z]|\\[a-zA-Z]+|[{}&]|[^\\{}&]+/g)){
+    if(s==='{'||s==='\\begin')n++;else if(s==='}'||s==='\\end')n--;
+    if(!n&&s.startsWith('\\\\')){sal+='\\\\ ';col=0;}
+    else if(!n&&s==='&'){col++;sal+=col%2?' ':'\\\\ ';}
+    else sal+=s;}
+  return partes(sal.replace(/\\\\\s*(?=\\\\)/g,'')+m[3]);};
+const cabe=el=>el.scrollWidth<=el.clientWidth+1;
+const encoger=(el,min)=>{const k=Math.floor(100*(el.clientWidth-3)/el.scrollWidth)/100;if(k<min&&min>.7)return false;el.style.fontSize=Math.max(k,min)+'em';return k>=min;};
+function ajustar(el){
+  const w=el.clientWidth;if(!w||el._ancho===w)return;el._ancho=w;
+  el.style.fontSize='';
+  if(el.classList.contains('partida')){el.classList.remove('partida');pintar(el,el._tex,true);}
+  const f=filas(el._tex);
+  if(cabe(el)||encoger(el,f?.7:.85)&&cabe(el))return;
+  el.style.fontSize='';el.classList.add('partida');
+  const t=f||partes(el._tex);if(t!==el._tex)pintar(el,t,true);
+  if(!cabe(el))encoger(el,.7);
+}
+const ajuste=window.ResizeObserver?new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>ajustar(e.target)))):null;
+/* Las fuentes de KaTeX llegan después y cambian los anchos: se mide otra vez */
+if(ajuste&&document.fonts){let t;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.math-display[data-tex]').forEach(d=>{const el=d.querySelector(':scope>.formula')||d;el._ancho=0;if(el._tex)ajustar(el);}),60);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>renderMath());else renderMath();
 
 window.Lab={$,tok,fmt,short,num,canvasWidget,frame,curve,seg,ring,dot,arrow,label,hexRgb,lerp,bindOut,wide,renderMath};
